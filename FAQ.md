@@ -1,4 +1,3 @@
-# FAQ
 - [Basic Authentication work around](#basic-authentication-work-around)
     - [How to generate a package using a WSDL protected by a Basic Authentication?](#how-do-i-generate-a-package-using-a-wsdl-protected-by-a-basic-authentication)
     - [Call a SOAP Web Service using a WSDL protected by a Basic Authentication?](#call-a-soap-web-service-using-a wsdl-protected-by-a-basic-authentication)
