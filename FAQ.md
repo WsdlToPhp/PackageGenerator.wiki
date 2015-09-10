@@ -9,6 +9,9 @@
 - [Proxy](#proxy)
     - [How do I generate a package using a WSDL while I'm behind a proxy?](#how-do-i-generate-a-package-using-a-wsdl-while-im-behind-a-proxy)
     - [How do I call a SOAP Web Service using a WSDL while I'm behind a proxy?](#how-do-i-call-a-soap-web-service-using-a-wsdl-while-im-behind-a-proxy)
+- [SoapClient](#soapclient)
+    - [Can I use my own SoapClient class when generating the package?](#can-i-use-my-own-soapclient-class-when-generating-the-package)
+    - [Can I use my own SoapClient class when sending requests with the generated package?](#can-i-use-my-own-soapclient-class-when-sending-requests-with-the-generated-package)
 
 #### Basic Authentication
 ##### How do I generate a package using a WSDL protected by a Basic Authentication?
@@ -87,3 +90,15 @@ $options = array(
     #############################
 );
 ```
+
+#### SoapClient
+##### Can I use my own SoapClient class when generating the package?
+No. Normally all the necessary options are provided by the generator to be able to reach the WSDL and its schemas. If not, please let us by [creating an issue](https://github.com/WsdlToPhp/PackageGenerator/issues/new?title=I have an issue to submit).
+##### Can I use my own SoapClient class when sending requests with the generated package?
+Yes. The generated package uses the decorator pattern in order to be able to provide additional utility methods on top of the ```SoapClient``` class. To learn more about the utility methods, please read the [PackageBase README file](https://github.com/WsdlToPhp/PackageBase/blob/develop/README.md). The [PackageBase](https://github.com/WsdlToPhp/PackageBase) project contains all the base classes from which Structs (simple and array) and Operations classes inherit.
+
+By default, the generate Operations classes inherit from the [WsdlToPhp\PackageBase\AbstractSoapClientBase](https://github.com/WsdlToPhp/PackageBase/blob/develop/src/AbstractSoapClientBase.php) class. This class is an option that can be modified when you generate the package. The option ```soapclient``` gives you the availability to use your own SoapClient class representation. The only constraint, in order to make it work well, is that your class must at least create one class:
+* A class that implements the **WsdlToPhp\PackageBase\SoapClientInterface** interface or one that inherits from the **WsdlToPhp\PackageBase\AbstractSoapClientBase**. Then override the [getSoapClientClassName](https://github.com/WsdlToPhp/PackageBase/blob/develop/src/AbstractSoapClientBase.php#L93) method.
+
+To learn more how to do it, once again please read the [PackageBase README file](https://github.com/WsdlToPhp/PackageBase/blob/develop/README.md).
+
