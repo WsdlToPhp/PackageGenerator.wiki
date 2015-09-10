@@ -1,14 +1,17 @@
 - [Basic Authentication](#basic-authentication)
-    - [How to generate a package using a WSDL protected by a Basic Authentication?](#how-do-i-generate-a-package-using-a-wsdl-protected-by-a-basic-authentication)
-    - [Call a SOAP Web Service using a WSDL protected by a Basic Authentication?](#call-a-soap-web-service-using-a wsdl-protected-by-a-basic-authentication)
+    - [How do I generate a package using a WSDL protected by a Basic Authentication?](#how-do-i-generate-a-package-using-a-wsdl-protected-by-a-basic-authentication)
+    - [How do I call a SOAP Web Service using a WSDL protected by a Basic Authentication?](#how-do-i-call-a-soap-web-service-using-a wsdl-protected-by-a-basic-authentication)
 - [PHP reserved keywords](#php-reserved-keywords)
     - [How to avoid having fatal error with the operations?](#how-to-avoid-having-fatal-error-with-the-operations)
     - [How to avoid having fatal error with the structs?](#how-to-avoid-having-fatal-error-with-the-structs)
 - [Namespacing](#namespacing)
     - [How do I use my own namespace?](#how-do-i-use-my-own-namespace)
+- [Proxy](#proxy)
+    - [How do I generate a package using a WSDL while I'm behind a proxy?](#how-do-i-generate-a-package-using-a-wsdl-while-i-m-behind-a-proxy)
+    - [Call a SOAP Web Service using a WSDL protected by a Basic Authentication?](#call-a-soap-web-service-using-a wsdl-protected-by-a-basic-authentication)
 
 #### Basic Authentication
-##### How to generate a package using a WSDL protected by a Basic Authentication?
+##### How do I generate a package using a WSDL protected by a Basic Authentication?
 ```
 $ wget https://phar.wsdltophp.com/wsdltophp.phar
 $ ./wsdltophp.phar generate:package \
@@ -22,7 +25,7 @@ $ ./wsdltophp.phar generate:package \
     ###############################################
     --force
 ```
-##### Call a SOAP Web Service using a WSDL protected by a Basic Authentication?
+##### How do I call a SOAP Web Service using a WSDL protected by a Basic Authentication?
 ```php
 use WsdlToPhp\PackageBase\AbstractSoapClientBase;
 $options = array(
@@ -49,3 +52,22 @@ To avoid having Structs named like PHP reserved keywords, you have two options w
 #### Namespacing
 ##### How do I use my own namespace?
 If you need to namespace the generated classes, you can use the ```namespace``` option such as ```namespace='My\Own\Namespace'```
+
+#### Proxy
+##### How do I generate a package using a WSDL while I'm behind a proxy?
+If you're behind a prox and you can't access the WSDL, then you can use the proxy's options:
+```
+$ wget https://phar.wsdltophp.com/wsdltophp.phar
+$ ./wsdltophp.phar generate:package \
+    --urlorpath="http://www.mydomain.com/wsdl.xml" \
+    --destination="/path/to/where/the/package/must/be/generated/" \
+    --prefix="MyPackage" \
+    #############################
+    # Here are the proxy settings
+    --proxy-host="my.proxy.cache.proxy" \
+    --proxy-port=7552 \
+    --proxy-login="my_proxy_login" \
+    --proxy-password="my_proxy_password" \
+    #############################
+    --force
+```
