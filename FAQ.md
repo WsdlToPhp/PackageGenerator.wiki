@@ -1,11 +1,11 @@
-- [Basic Authentication work around](#basic-authentication-work-around)
+- [Basic Authentication](#basic-authentication)
     - [How to generate a package using a WSDL protected by a Basic Authentication?](#how-do-i-generate-a-package-using-a-wsdl-protected-by-a-basic-authentication)
     - [Call a SOAP Web Service using a WSDL protected by a Basic Authentication?](#call-a-soap-web-service-using-a wsdl-protected-by-a-basic-authentication)
 - [PHP reserved keywords](#php-reserved-keywords)
     - [How to avoid having fatal error with the operations?](#how-to-avoid-having-fatal-error-with-the-operations)
     - [How to avoid having fatal error with the structs?](#how-to-avoid-having-fatal-error-with-the-structs)
 
-#### Basic Authentication work around
+#### Basic Authentication
 ##### How to generate a package using a WSDL protected by a Basic Authentication?
 ```
 $ wget https://phar.wsdltophp.com/wsdltophp.phar
