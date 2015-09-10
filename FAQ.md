@@ -4,6 +4,8 @@
 - [PHP reserved keywords](#php-reserved-keywords)
     - [How to avoid having fatal error with the operations?](#how-to-avoid-having-fatal-error-with-the-operations)
     - [How to avoid having fatal error with the structs?](#how-to-avoid-having-fatal-error-with-the-structs)
+- [Namespacing](#namespacing)
+    - [How do I use my own namespace?](#how-do-i-use-my-own-namespace)
 
 #### Basic Authentication
 ##### How to generate a package using a WSDL protected by a Basic Authentication?
@@ -43,3 +45,7 @@ In case your Web Service provides structs named like PHP reserved keywords, the 
 To avoid having Structs named like PHP reserved keywords, you have two options which can be used independently or simultaneously:
 * **prefix**: this option prepends any generated Structs', and operations', name with the string you define. A Struct named ```List``` with ```prefix=Ws``` will be named ```WsList```. You use the ```WsList``` classs and it will be send as ```List``` Struct thanks to the ```classmap``` SoapClient's option.
 * **suffix**: this option appends any generated Structs', and operations', name with the string you define. A Struct named ```List``` with ```suffix=Ws``` will be named ```ListWs```. You use the ```ListWs``` classs and it will be send as ```List``` Struct thanks to the ```classmap``` SoapClient's option.
+
+#### Namespacing
+##### How do I use my own namespace?
+If you need to namespace the generated classes, you can use the ```namespace``` option such as ```namespace='My\Own\Namespace'```
