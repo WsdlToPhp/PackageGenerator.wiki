@@ -1,6 +1,9 @@
 - [Basic Authentication work around](#basic-authentication-work-around)
     - [How to generate a package using a WSDL protected by a Basic Authentication?](#how-do-i-generate-a-package-using-a-wsdl-protected-by-a-basic-authentication)
     - [Call a SOAP Web Service using a WSDL protected by a Basic Authentication?](#call-a-soap-web-service-using-a wsdl-protected-by-a-basic-authentication)
+- [PHP reserved keywords](#php-reserved-keywords)
+    - [How to avoid having fatal error with the operations?](how-to-avoid-having-fatal-error-with-the-operations)
+    - [How to avoid having fatal error with the structs?](how-to-avoid-having-fatal-error-with-the-structs)
 
 #### Basic Authentication work around
 ##### How to generate a package using a WSDL protected by a Basic Authentication?
@@ -30,3 +33,13 @@ $options = array(
     ###############################################
 );
 ```
+#### PHP reserved keywords
+##### How to avoid having fatal error with the operations?
+If your Web Service provides a method named ```list```, which is a PHP reseverd keywords, you don't have anything to do. Indeed, the generator takes care of generating a method with a unique name. You can view how it works [here](https://github.com/WsdlToPhp/PackageGenerator/blob/develop/src/Model/Method.php#L67) in the source code.
+
+##### How to avoid having fatal error with the structs?
+In case your Web Service provides structs named like PHP reserved keywords, the generator does not automatically rename the generated class as it can be hazardous.
+
+To avoid having Structs named like PHP reserved keywords, you have two options which can be used independently or simultaneously:
+* **prefix**: this option prepends any generated Structs', and operations', name with the string you define. A Struct named ```List``` with ```prefix=Ws``` will be named ```WsList```. You use the ```WsList``` classs and it will be send as ```List``` Struct thanks to the ```classmap``` SoapClient's option.
+* **suffix**: this option appends any generated Structs', and operations', name with the string you define. A Struct named ```List``` with ```suffix=Ws``` will be named ```ListWs```. You use the ```ListWs``` classs and it will be send as ```List``` Struct thanks to the ```classmap``` SoapClient's option.
