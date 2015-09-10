@@ -1,6 +1,6 @@
 # FAQ
 
-### How do I generate a package for a protected by a Basic Authentication?
+### How do I generate a package using a WSDL protected by a Basic Authentication?
 ```
 $ wget https://phar.wsdltophp.com/wsdltophp.phar
 $ ./wsdltophp.phar generate:package \
