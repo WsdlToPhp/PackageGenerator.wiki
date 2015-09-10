@@ -1,6 +1,6 @@
 - [Basic Authentication](#basic-authentication)
     - [How do I generate a package using a WSDL protected by a Basic Authentication?](#how-do-i-generate-a-package-using-a-wsdl-protected-by-a-basic-authentication)
-    - [How do I call a SOAP Web Service using a WSDL protected by a Basic Authentication?](#how-do-i-call-a-soap-web-service-using-a wsdl-protected-by-a-basic-authentication)
+    - [How do I call a SOAP Web Service using a WSDL protected by a Basic Authentication?](#how-do-i-call-a-soap-web-service-using-a-wsdl-protected-by-a-basic-authentication)
 - [PHP reserved keywords](#php-reserved-keywords)
     - [How to avoid having fatal error with the operations?](#how-to-avoid-having-fatal-error-with-the-operations)
     - [How to avoid having fatal error with the structs?](#how-to-avoid-having-fatal-error-with-the-structs)
