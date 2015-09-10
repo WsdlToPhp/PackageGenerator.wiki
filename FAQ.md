@@ -7,8 +7,8 @@
 - [Namespacing](#namespacing)
     - [How do I use my own namespace?](#how-do-i-use-my-own-namespace)
 - [Proxy](#proxy)
-    - [How do I generate a package using a WSDL while I'm behind a proxy?](#how-do-i-generate-a-package-using-a-wsdl-while-i-m-behind-a-proxy)
-    - [Call a SOAP Web Service using a WSDL protected by a Basic Authentication?](#call-a-soap-web-service-using-a wsdl-protected-by-a-basic-authentication)
+    - [How do I generate a package using a WSDL while I'm behind a proxy?](#how-do-i-generate-a-package-using-a-wsdl-while-im-behind-a-proxy)
+    - [How do I call a SOAP Web Service using a WSDL while I'm behind a proxy?](#how-do-i-call-a-soap-web-service-using-a-wsdl-while-im-behind-a-proxy)
 
 #### Basic Authentication
 ##### How do I generate a package using a WSDL protected by a Basic Authentication?
@@ -70,4 +70,20 @@ $ ./wsdltophp.phar generate:package \
     --proxy-password="my_proxy_password" \
     #############################
     --force
+```
+
+##### How do I call a SOAP Web Service using a WSDL while I'm behind a proxy?
+```php
+use WsdlToPhp\PackageBase\AbstractSoapClientBase;
+$options = array(
+    AbstractSoapClientBase::WSDL_URL => 'http://www.mydomain.com/wsdl.xml',
+    AbstractSoapClientBase::WSDL_CLASSMAP => \MyPackage\MyPackageClassMap::get(),
+    #############################
+    # Here are the proxy settings
+    AbstractSoapClientBase::WSDL_PROXY_HOST => 'my.proxy.cache.proxy',
+    AbstractSoapClientBase::WSDL_PROXY_PORT => 7552,
+    AbstractSoapClientBase::WSDL_PROXY_LOGIN=> 'my_proxy_login',
+    AbstractSoapClientBase::WSDL_PROXY_PASSWORD => 'my_proxy_password',
+    #############################
+);
 ```
