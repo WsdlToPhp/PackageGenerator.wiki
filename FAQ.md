@@ -13,6 +13,10 @@
 - [SoapClient](#soapclient)
     - [Can I use my own SoapClient class when generating the package?](#can-i-use-my-own-soapclient-class-when-generating-the-package)
     - [Can I use my own SoapClient class when sending requests with the generated package?](#can-i-use-my-own-soapclient-class-when-sending-requests-with-the-generated-package)
+- [SoapHeaders](#soapheaders)
+    - [How do I set required SoapHeaders?](#how-do-i-set-required-soapheaders)
+- [Http Headers](#http-headers)
+    - [How do I set custom HTTP Headers?](#how-do-i-set-custom-http-headers)
 
 #### Basic Authentication
 ##### How do I generate a package using a WSDL protected by a Basic Authentication?
@@ -142,3 +146,85 @@ By default, the generated Operations classes inherit from the WsdlToPhp\PackageB
 * inherits from the [AbstractSoapClientBase](https://github.com/WsdlToPhp/PackageBase#abstractsoapclientbase). So you only have to define your own [getSoapClientClassName](https://github.com/WsdlToPhp/PackageBase/blob/develop/src/AbstractSoapClientBase.php#L93) method.
 
 To learn more how to do it, once again please read the [PackageBase README file](https://github.com/WsdlToPhp/PackageBase/blob/develop/README.md).
+
+#### SoapHeaders
+##### How do I set required SoapHeaders?
+The required SoapHeaders are automatically detected by the generator. It means that when the operation is declared with headers such as:
+```xml
+<wsdl:operation name="RefundTransaction">
+    <wsdlsoap:operation soapAction="" />
+    <wsdl:input>
+        <wsdlsoap:header message="ns:RequesterCredentials" part="RequesterCredentials" use="literal" />
+        <wsdlsoap:body use="literal" />
+    </wsdl:input>
+    <wsdl:output>
+        <wsdlsoap:header message="ns:RequesterCredentials" part="RequesterCredentials" use="literal" />
+        <wsdlsoap:body use="literal" />
+     </wsdl:output>
+</wsdl:operation>
+```
+Then the generated Service class containing the operation `RefundTransaction` also contains the method that allows to set the required SoapHeader `RequesterCredentials` such as:
+```php
+/**
+ * Sets the RequesterCredentials SoapHeader param
+ * @uses AbstractSoapClientBase::setSoapHeader()
+ * @param \StructType\CustomSecurityHeaderType $requesterCredentials
+ * @param string $nameSpace
+ * @param bool $mustUnderstand
+ * @param string $actor
+ * @return bool
+ */
+public function setSoapHeaderRequesterCredentials(\StructType\CustomSecurityHeaderType $requesterCredentials, $nameSpace = 'urn:ebay:api:PayPalAPI', $mustUnderstand = false, $actor = null)
+{
+    return $this->setSoapHeader($nameSpace, 'RequesterCredentials', $requesterCredentials, $mustUnderstand, $actor);
+}
+```
+Then you just have to write your code such as:
+```php
+$options = array(
+    \WsdlToPhp\PackageBase\AbstractSoapClientBase::WSDL_URL => 'PayPalSvc.wsdl',
+    \WsdlToPhp\PackageBase\AbstractSoapClientBase::WSDL_CLASSMAP => ClassMap::get(),
+);
+/**
+ * Samples for Refund ServiceType
+ */
+$refund = new \ServiceType\Refund($options);
+$requesterCredentials = new \StructType\CustomSecurityHeaderType(/* parameters */);
+$refund->setSoapHeaderRequesterCredentials($requesterCredentials);
+/**
+ * Sample call for RefundTransaction operation/method
+ */
+if ($refund->RefundTransaction(new \StructType\RefundTransactionReq()) !== false) {
+    print_r($refund->getResult());
+} else {
+    print_r($refund->getLastError());
+}
+```
+And nothing more!
+
+#### Http Headers
+##### How do I set custom HTTP Headers?
+Setting custom HTTP Headers is as easy as setting SoapHeaders. As soon as you have instanciated your Service class, you can call the `setHttpHeader` method such as:
+
+```php
+$options = array(
+    \WsdlToPhp\PackageBase\AbstractSoapClientBase::WSDL_URL => 'PayPalSvc.wsdl',
+    \WsdlToPhp\PackageBase\AbstractSoapClientBase::WSDL_CLASSMAP => ClassMap::get(),
+);
+/**
+ * Samples for Refund ServiceType
+ */
+$refund = new \ServiceType\Refund($options);
+$requesterCredentials = new \StructType\CustomSecurityHeaderType(/*[...])*/);
+$refund->setSoapHeaderRequesterCredentials($requesterCredentials);
+$refund->setHttpHeader('X-HEADER', 'X-HEADER-VALUE');
+$refund->setHttpHeader('X-TOKEN', 'X-TOKEN-VALUE');
+/**
+ * Sample call for RefundTransaction operation/method
+ */
+if ($refund->RefundTransaction(new \StructType\RefundTransactionReq()) !== false) {
+    print_r($refund->getResult());
+} else {
+    print_r($refund->getLastError());
+}
+```
