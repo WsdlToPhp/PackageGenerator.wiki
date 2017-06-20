@@ -13,22 +13,22 @@ $ wsdltophp --composer-name="my/sdk"
 - Class naming
     - [Prefix](#prefix)
     - [Suffix](#suffix)
-- Basic authentication
+- [Basic authentication](#basic-authentication)
     - [Login](#login)
     - [Password](#password)
-- Proxy settings
+- [Proxy settings](#proxy-settings)
     - [Proxy host](#proxy-host)
     - [Proxy port](#proxy-port)
     - [Proxy login](#proxy-login)
     - [Proxy password](#proxy-password)
-- Directories structure
+- [Directories structure](#directories-structure)
     - [Src dirname](#src-dirname)
     - [Category](#category)
     - [Structs folder](#structs-folder)
     - [Arrays folder](#arrays-folder)
     - [Enums folder](#enums-folder)
     - [Services folder](#services-folder)
-- Classes inheritance
+- [Classes inheritance](#classes-inheritance)
     - [Struct](#struct)
     - [StructArray](#structarray)
     - [SoapClient](#soapclient)
