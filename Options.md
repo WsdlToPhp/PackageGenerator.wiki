@@ -1,11 +1,11 @@
 # Summmary of the available options
 
-- [Required ones](#required-ones)
+- Required ones
     - [WSDL URL or path](#wsdl-url-or-path)
     - [Destination](#destination)
     - [Composer name](#composer-name)
     - [Force](#force)
-- [Class naming](#class-naming)
+- Class naming
     - [Prefix](#prefix)
     - [Suffix](#suffix)
 
