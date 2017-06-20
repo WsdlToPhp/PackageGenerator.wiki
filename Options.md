@@ -21,6 +21,7 @@ $ wsdltophp --composer-name="my/sdk"
     - [Proxy port](#proxy-port)
     - [Proxy login](#proxy-login)
     - [Proxy password](#proxy-password)
+- Directories structure
 
 ## Required options
 
@@ -179,19 +180,55 @@ Your proxy password if any.
     - $options->`setProxyPassword`(string $password)
     - $generator->`setOptionProxyPassword`(string $password)
 
+### Directories structure
 
-- _**Optional**_ directories structure:
-    - **\-\-src-dirname** _(default: `src`)_: by default,  classes directories are generated under the `destination`/src directory. If you wish your classes directories to be generated at the root folder, then you **MUST** pass:
-        - `'/'` as option value to the command line
-        - `''` to the `Generator::setOptionSrcDirname` method
-        - `''` to the `GeneratorOptions::setSrcDirname` method
-    - **\-\-category**:
-        - **cat** _(default)_, each class is put in a directory that matches its type such as:
-            - **ArrayType**: any array type class
-            - **EnumType**: any class that only contains constants _(enumerations)_
-            - **ServiceType**: classes that contains the methods matching the _operations_
-            - **StructType**: any class that is a _simpleType_ or _complexType_ or an _abstract_ element
-        - **none**: all the classes are generated directly in the root directory defined by the destination
+By default, the generated package looks like this:
+```
+|-- src
+|   |-- ArrayType: classes that contain one property which is an array of items
+|   |-- EnumType: classes that only contain constants, enumerations
+|   |-- ServiceType: classes that map to the operations
+|   |-- StructType: any type that represents a request/response parameter
+|   `-- ClassMap.php: the class that defines the mapping used by the SoapClient class
+|-- vendor
+|   |-- bin
+|   |-- composer
+|   |-- wsdltophp
+|   `-- autoload.php
+|-- composer.json
+|-- composer.lock
+|-- tutorial.php
+```
+
+Every level of this directory structure can be modified using options.
+
+### Src dirname
+
+This option defines the name of the root directory `src`.
+
+If you do not want the `src` directory in order to have its children directories at the root level, then pass an empty string.
+
+If you want to rename the `src` directory, then pass the string you want.
+
+- Command line option name: `src-dirname` (set this option to "/" if you wish to remove the `src` directory level)
+- Methods names:
+    - $options->`setSrcDirname`(string $name)
+    - $generator->`setOptionSrcDirname`(string $name)
+
+### Category
+
+This option is an old one that allows to switch between 2 modes:
+- generate all the classes under their type directory (value = `cat` or GeneratorOptions::VALUE_CAT)
+- generate all the classes at the same level (value = `none` or GeneratorOptions::VALUE_NONE)
+
+By default, the value of this option is set to `cat`.
+
+- Command line option name: `category`
+- Methods names:
+    - $options->`setCategory`(string $category)
+    - $generator->`setOptionCategory`(string $category)
+
+
     - **\-\-structs-folder**: each struct is created in a sub directory of the root **src** folder. By default, the directory is named _StructType_
     - **\-\-arrays-folder**: each array is created in a sub directory of the root **src** folder. By default, the directory is named _ArrayType_
     - **\-\-enums-folder**: each enumeration is created in a sub directory of the root **src** folder. By default, the directory is named _EnumType_
