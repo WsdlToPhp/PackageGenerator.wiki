@@ -13,6 +13,14 @@ $ wsdltophp --composer-name="my/sdk"
 - Class naming
     - [Prefix](#prefix)
     - [Suffix](#suffix)
+- Basic authentication
+    - [Login](#login)
+    - [Password](#password)
+- Proxy settings
+    - [Proxy host](#proxy-host)
+    - [Proxy port](#proxy-port)
+    - [Proxy login](#proxy-login)
+    - [Proxy password](#proxy-password)
 
 ## Required options
 
@@ -109,18 +117,69 @@ If you wish to suffix all the generated classes, you can pass the string you wan
     - $options->`setSuffix`(string $suffix)
     - $generator->`setOptionSuffix`(string $suffix)
 
+## Basic authentication
+
+These two options are useful only when the WSDL is protected by a Basic HTTP Authentication.
+
+### Login
+
+The login that has been provided to you.
+
+- Command line option name: `login`
+- Methods names:
+    - $options->`setBasicLogin`(string $login)
+    - $generator->`setOptionBasicLogin`(string $login)
+
+### Password
+
+The password that has been provided to you.
+
+- Command line option name: `password`
+- Methods names:
+    - $options->`setBasicPassword`(string $password)
+    - $generator->`setOptionBasicPassword`(string $password)
+
+## Proxy settings
+
+These options are useful only when you're behind a proxy.
+
+### Proxy host
+
+Your proxy host.
+
+- Command line option name: `proxy-host`
+- Methods names:
+    - $options->`setProxyHost`(string $host)
+    - $generator->`setOptionProxyHost`(string $host)
+
+### Proxy port
+
+Your proxy port (often `3128`).
+
+- Command line option name: `proxy-port`
+- Methods names:
+    - $options->`setProxyPort`(string $port)
+    - $generator->`setOptionProxyPort`(string $port)
+
+### Proxy login
+
+Your proxy login if any.
+
+- Command line option name: `proxy-login`
+- Methods names:
+    - $options->`setProxyLogin`(string $login)
+    - $generator->`setOptionProxyLogin`(string $login)
+
+### Proxy password
+
+Your proxy password if any.
+
+- Command line option name: `proxy-password`
+- Methods names:
+    - $options->`setProxyPassword`(string $password)
+    - $generator->`setOptionProxyPassword`(string $password)
 
 
-
-
-- _**Optional**_ basic Authentication credentials, if the WSDL is protected by a Basic Authentication, then specify:
-    - **\-\-login**: the basic authentication login
-    - **\-\-password**: the basic authentication login
-- _**Optional**_ proxy configuration, if you're behind a proxy:
-    - **\-\-proxy-host**: the proxy host
-    - **\-\-proxy-port**: the proxy port
-    - **\-\-proxy-login**: your proxy login
-    - **\-\-proxy-password**: your proxy password
 - _**Optional**_ directories structure:
     - **\-\-src-dirname** _(default: `src`)_: by default,  classes directories are generated under the `destination`/src directory. If you wish your classes directories to be generated at the root folder, then you **MUST** pass:
         - `'/'` as option value to the command line
