@@ -1,29 +1,113 @@
-|                                                | Required |  Command line | Methods                                                           |
-|------------------------------------------------|:--------:|:-------------:|-------------------------------------------------------------------|
-| WSDL path or url                               |     X    |   urlorpath   | setOrigin(string $origin) setOptionOrigin(string $origin)         |
-| Destination                                    |     X    |  destination  | setDestination(string $dest) setOptionDestination(string $dest)   |
-| Composer name Required only if standalone=true |     X    | composer-name | setComposerName(string $name) setOptionComposerName(string $name) |
-|                                                |          |               |                                                                   |
-|                                                |          |               |                                                                   |
-|                                                |          |               |                                                                   |
-|                                                |          |               |                                                                   |
-|                                                |          |               |                                                                   |
-|                                                |          |               |                                                                   |
-|                                                |          |               |                                                                   |
-|                                                |          |               |                                                                   |
-|                                                |          |               |                                                                   |
-|                                                |          |               |                                                                   |
-|                                                |          |               |                                                                   |
-## urlorpath
-- **\-\-urlorpath**: path or url to get the WSDL
-- **\-\-destination**: absolute path where the classes must be generated
-- **\-\-composer-name**: must be present to define the composer name in the generated package's composer.json file (**only on standalone mode**, see **standalone** option)
-- **\-\-force**: must be present to generate the package, otherwise you'll get the debug informations
+# Summmary of the available options
 
-# Class naming
-- _**Optional**_ generated class naming:
-    - **\-\-prefix**: the classes name prefix, used as the main namespace
-    - **\-\-suffix**: the classes name suffix, used as the main namespace if no prefix is defined
+- [Required ones](#required-ones)
+    - [WSDL URL or path](#wsdl-url-or-path)
+    - [Destination](#destination)
+    - [Composer name](#composer-name)
+    - [Force](#force)
+- [Class naming](#class-naming)
+    - [Prefix](#prefix)
+    - [Suffix](#suffix)
+
+## Required ones
+
+### WSDL URL or path
+
+This is the absolute url or the absolute/relative path from which the WSDL has to be loaded.
+
+- Command line option name: `urlorpath`
+- Methods names:
+    - $options->`setOrigin`(string $origin)
+    - $generator->`setOptionOrigin`(string $origin)
+
+### Destination
+
+This is the absolute/relative path where the package has to be generated into.
+
+- Command line option name: `destination`
+- Methods names:
+    - $options->`setDestination`(string $destination)
+    - $generator->`setOptionDestination`(string $destination)
+
+### Composer name
+
+This option is required in order to generate the composer.json file with a valid composer name. If you do not want to provide a composer name then you MUST set the option [standalone](#standalone) to `false`.
+
+- Command line option name: `composer-name`
+- Methods names:
+    - $options->`setComposerName`(string $composerName)
+    - $generator->`setOptionComposerName`(string $composerName)
+
+### Force generation
+
+__/!\\ Command line only /!\\__
+
+Without this option, the generator will display all the options that are going to be used to generate your package.
+
+Command line option name: `force`
+
+The output without this option is such as below:
+```
+ Start at 2016-11-30 01:15:12
+  Generation not launched, use "--force" option to force generation
+  Generator's option file used: /path/to/your/configuration/file.yml
+  Used generator's options:
+    category: "cat"
+    gather_methods: "start"
+    generic_constants_names: false
+    generate_tutorial_file: true
+    add_comments: {"date":"2015-04-22","author":"Me","release":"1.1.0","team":"Dream"}
+    namespace_prefix: "My\\Project"
+    standalone: true
+    validation: true
+    struct_class: "\\Std\\Opt\\StructClass"
+    struct_array_class: "\\Std\\Opt\\StructArrayClass"
+    soap_client_class: "\\Std\\Opt\\SoapClientClass"
+    origin: "http:\/\/developer.ebay.com\/webservices\/latest\/ebaySvc.wsdl"
+    destination: "\/var\/www\/Api\/"
+    src_dirname: "SoapClient"
+    prefix: "Api"
+    suffix: "Project"
+    basic_login: "*******"
+    basic_password: "*******"
+    proxy_host: "****************************"
+    proxy_port: "*******"
+    proxy_login: "*******"
+    proxy_password: "*******"
+    soap_options: []
+    composer_name: "wsdltophp\/package"
+    composer_settings: {"config":{"disable-tls":true},"require":{"wsdltophp\/wssecurity":"dev-master"}}
+    structs_folder: "Structs"
+    arrays_folder: "Arrays"
+    enums_folder: "Enums"
+    services_folder: "Services"
+ End at 2016-11-30 01:15:12, duration: 00:00:00
+```
+
+## Class naming
+
+### Prefix
+
+If you wish to prefix all the generated classes, you can pass the string you want and it will be used to prefix every generated class as it is.
+
+- Command line option name: `prefix`
+- Methods names:
+    - $options->`setPrefix`(string $prefix)
+    - $generator->`setOptionPrefix`(string $prefix)
+
+### Suffix
+
+If you wish to suffix all the generated classes, you can pass the string you want and it will be used to suffix every generated class as it is.
+
+- Command line option name: `suffix`
+- Methods names:
+    - $options->`setSuffix`(string $suffix)
+    - $generator->`setOptionSuffix`(string $suffix)
+
+
+
+
+
 - _**Optional**_ basic Authentication credentials, if the WSDL is protected by a Basic Authentication, then specify:
     - **\-\-login**: the basic authentication login
     - **\-\-password**: the basic authentication login
