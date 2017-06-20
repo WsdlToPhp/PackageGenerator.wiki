@@ -32,6 +32,16 @@ $ wsdltophp --composer-name="my/sdk"
     - [Struct](#struct)
     - [StructArray](#structarray)
     - [SoapClient](#soapclient)
+- Miscellaneous
+    - [Standalone](#standalone)
+    - [Namespace](#namespace)
+    - [Classes comments](#classes-comments)
+    - [Constants naming](#Constants-naming)
+    - [Composer settings](#composer-settings)
+    - [Validation](#validation)
+    - [Gather operations methods](#gather-operations-methods)
+    - [Generate tutorial](#generate-tutorial)
+    - [Generation options](#generation-options)
 
 ## Required options
 
@@ -316,8 +326,25 @@ Just to understand when this option is useful, imagine you have a SOAP Web Servi
     - $options->`setSoapClientClass`(string $class)
     - $generator->`setOptionSoapClientClass`(string $class)
 
+## Miscellaneous
 
+### Standalone
 
+### Namespace
+
+### Classes comments
+
+### Constants naming
+
+### Composer settings
+
+### Validation
+
+### Gather operations methods
+
+### Generate tutorial
+
+### Generation options
     
 - _**Optional**_ operation gathering method, if you have **getList**, **getUsers**, **getData** and **setUser** as operations:
     - **\-\-gathermethods**:
@@ -331,9 +358,6 @@ Just to understand when this option is useful, imagine you have a SOAP Web Servi
 - _**Optional**_ generated classes namespace and inheritance:
     - **\-\-namespace**: prefix classes' main namespace with your namespace
     - **\-\-standalone** _(default: ```true```)_: enables/disables the installation of the [PackageBase](https://packagist.org/packages/wsdltophp/packagebase) package that contains the base class from which StructType, ArrayType and ServiceType classes inherit. If enabled, you MUST provide the ```composer-name``` option
-    - **\-\-struct** _(default: \WsdlToPhp\PackageBase\AbstractStructBase)_: sets the class from which StructType classes inherit, see [StructInterface](https://github.com/WsdlToPhp/PackageBase#structinterface)
-    - **\-\-structarray** _(default: \WsdlToPhp\PackageBase\AbstractStructArrayBase)_: sets the class from which StructArrayType classes inherit, see [StructArrayInterface](https://github.com/WsdlToPhp/PackageBase#structarrayinterface)
-    - **\-\-soapclient** _(default: \WsdlToPhp\PackageBase\AbstractSoapClientBase)_: sets the class from which ServiceType classes inherit, see [SoapClientInterface](https://github.com/WsdlToPhp/PackageBase#soapclientinterface)
 - _**Optional**_ various other options:
     - **\-\-gentutorial** _(default: ```true```)_: enables/disables the tutorial file generation
     - **\-\-validation** _(default: ```true```)_: enables/disables the generation of validation rules in every setter
