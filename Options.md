@@ -1,4 +1,4 @@
-# Summmary of the available options
+__Available options__
 
 - Required ones
     - [WSDL URL or path](#wsdl-url-or-path)
