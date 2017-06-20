@@ -237,7 +237,7 @@ By default, the value of this option is set to `cat`.
 
 ### Structs folder
 
-The Structs are all the classes that map the structs declared in the WSDL/schame of your SOAP Web Service. They contain properties you set to send a request. They also contain all the properties you receive from a response. These classes names are passed to the SoapClient class in order to have full automatic mapping of your parameters and responses.
+The Structs are all the classes that map the structs declared in the WSDL/schema of your SOAP Web Service. They contain properties you set to send a request. They also contain all the properties you receive from a response. These classes names are passed to the SoapClient class in order to have full automatic mapping of your parameters and responses.
 
 By default, these classes are generated under the `StructType` folder (which is used as namespace too).
 
@@ -248,7 +248,7 @@ By default, these classes are generated under the `StructType` folder (which is 
 
 ### Arrays folder
 
-The Arrays are all the classes that map the structs that contain only one property which is an array of any type of value declared in the WSDL/schame of your SOAP Web Service. They are used both in the request and the response. These classes names are passed to the SoapClient class in order to have full automatic mapping of your parameters and responses.
+The Arrays are all the classes that map the structs that contain only one property which is an array of any type of value declared in the WSDL/schema of your SOAP Web Service. They are used both in the request and the response. These classes names are passed to the SoapClient class in order to have full automatic mapping of your parameters and responses.
 
 By default, these classes are generated under the `ArrayType` folder (which is used as namespace too).
 
@@ -259,7 +259,7 @@ By default, these classes are generated under the `ArrayType` folder (which is u
 
 ### Enums folder
 
-The Enums are all the classes that contain the enumerations values declared in the WSDL/schame of your SOAP Web Service as constants. They are used to help you define the value awaited by a property of Struct class.
+The Enums are all the classes that contain the enumerations values declared in the WSDL/schema of your SOAP Web Service as constants. They are used to help you define the value awaited by a property of Struct class.
 
 By default, these classes are generated under the `EnumType` folder (which is used as namespace too).
 
@@ -270,7 +270,7 @@ By default, these classes are generated under the `EnumType` folder (which is us
 
 ### Services folder
 
-The Services are all the classes that contain operations declared in the WSDL/schame of your SOAP Web Service. Operations are gathered using the beginning or the ending of the operation's name (see [Gather methods](#gather-methods) option).
+The Services are all the classes that contain operations declared in the WSDL/schema of your SOAP Web Service. Operations are gathered using the beginning or the ending of the operation's name (see [Gather methods](#gather-methods) option).
 
 By default, these classes are generated under the `ServiceType` folder (which is used as namespace too).
 
