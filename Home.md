@@ -1,6 +1,6 @@
 Welcome to the Package Generator wiki.
 
-First, you should read the [warning about the generated classes and their property usage](Warning-about-the-generated-classes-and-their-property-usage), you should be worried at all, it's just a reminder if you're new to Wsdl to php generator.
+First, you should read the [warning about the generated classes and their property usage](Warning-about-the-generated-classes-and-their-property-usage), you should not be worried at all, it's just a reminder if you're new to Wsdl to php generator.
 
 Secondly, you can go through the [options](Options) if you want to customize your generated package.
 
