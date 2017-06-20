@@ -5,7 +5,7 @@ When a command line option name is indicated such as `composer-name`, you should
 $ wsdltophp --composer-name="my/sdk"
 ```
 
-- Required options
+- __Required options__
     - [WSDL URL or path](#wsdl-url-or-path)
     - [Destination](#destination)
     - [Composer name](#composer-name)
