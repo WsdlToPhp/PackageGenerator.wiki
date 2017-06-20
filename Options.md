@@ -36,7 +36,7 @@ $ wsdltophp --composer-name="my/sdk"
     - [Standalone](#standalone)
     - [Namespace](#namespace)
     - [Classes comments](#classes-comments)
-    - [Constants naming](#Constants-naming)
+    - [Constants naming](#constants-naming)
     - [Composer settings](#composer-settings)
     - [Validation](#validation)
     - [Gather operations methods](#gather-operations-methods)
