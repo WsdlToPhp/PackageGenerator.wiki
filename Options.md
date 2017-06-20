@@ -28,6 +28,10 @@ $ wsdltophp --composer-name="my/sdk"
     - [Arrays folder](#arrays-folder)
     - [Enums folder](#enums-folder)
     - [Services folder](#services-folder)
+- Classes inheritance
+    - [Struct](#struct)
+    - [Struct Array](#struct-array)
+    - [Soap client](#soap-client)
 
 ## Required options
 
@@ -278,6 +282,31 @@ By default, these classes are generated under the `ServiceType` folder (which is
 - Methods names:
     - $options->`setServicesFolder`(string $folder)
     - $generator->`setOptionServicesFolder`(string $folder)
+
+## Classes inheritance
+
+The generated Struct, Array and Service classes all inherit from base classes which are defined by the [PackageBase](https://github.com/WsdlToPhp/PackageBase) project. This inheritance is used to ensure the homogeneity of these classes. In addition, they provide additional useful base behaviors.
+
+### Struct
+
+By default, Struct classes inherit from the [`\WsdlToPhp\PackageBase\AbstractStructBase`](https://github.com/WsdlToPhp/PackageBase/blob/develop/src/AbstractStructBase.php) class. If you wish to implement you own base class, please read this [section](https://github.com/WsdlToPhp/PackageBase#abstractstructbase) first then provide the fully qualified name of your class to the option.
+
+- Command line options name: `struct`
+- Methods names:
+    - $options->`setStructClass`(string $class)
+    - $generator->`setOptionStructClass`(string $class)
+
+### Struct array
+
+By default, Struct array classes inherit from the [`\WsdlToPhp\PackageBase\AbstractStructArrayBase`](https://github.com/WsdlToPhp/PackageBase/blob/develop/src/AbstractStructArrayBase.php) class. If you wish to implement you own base class, please read this [section](https://github.com/WsdlToPhp/PackageBase#abstractstructarraybase) first then provide the fully qualified name of your class to the option.
+
+- Command line options name: `structarray`
+- Methods names:
+    - $options->`setStructArrayClass`(string $class)
+    - $generator->`setOptionStructArraylass`(string $class)
+
+
+
 
     
 - _**Optional**_ operation gathering method, if you have **getList**, **getUsers**, **getData** and **setUser** as operations:
