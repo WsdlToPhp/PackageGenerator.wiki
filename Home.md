@@ -1,7 +1,9 @@
-Welcome to the PackageGenerator wiki!
+Welcome to the Package Generator wiki.
 
-The only useful created page is so far the [FAQ](FAQ) :smile:, have a good reading.
+First, you should read the [warning about the generated classes and their property usage](Warning-about-the-generated-classes-and-their-property-usage), you should be worried at all, it's just a reminder if you're new to Wsdl to php generator.
 
-All the other informations are contained by the [README](https://github.com/WsdlToPhp/PackageGenerator/blob/develop/README.md) file.
+Secondly, you can go through the [options](Options) if you want to customize your generated package.
 
-Want to contact us directly: contact@wsdltophp.com
+Then the [FAQ](FAQ) contains some useful information.
+
+Finally, if you need any help or if you have a question, feel free to contact us at contact@wsdltophp.com.
