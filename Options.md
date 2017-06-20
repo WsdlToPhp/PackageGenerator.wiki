@@ -22,6 +22,12 @@ $ wsdltophp --composer-name="my/sdk"
     - [Proxy login](#proxy-login)
     - [Proxy password](#proxy-password)
 - Directories structure
+    - [Src dirname](#src-dirname)
+    - [Category](#category)
+    - [Structs folder](#structs-folder)
+    - [Arrays folder](#arrays-folder)
+    - [Enums folder](#enums-folder)
+    - [Services folder](#services-folder)
 
 ## Required options
 
@@ -210,7 +216,8 @@ If you do not want the `src` directory in order to have its children directories
 
 If you want to rename the `src` directory, then pass the string you want.
 
-- Command line option name: `src-dirname` (set this option to "/" if you wish to remove the `src` directory level)
+- Command line option name: `src-dirname` 
+    - set this option to `"/"` if you wish to remove the `src` directory level
 - Methods names:
     - $options->`setSrcDirname`(string $name)
     - $generator->`setOptionSrcDirname`(string $name)
@@ -228,11 +235,51 @@ By default, the value of this option is set to `cat`.
     - $options->`setCategory`(string $category)
     - $generator->`setOptionCategory`(string $category)
 
+### Structs folder
 
-    - **\-\-structs-folder**: each struct is created in a sub directory of the root **src** folder. By default, the directory is named _StructType_
-    - **\-\-arrays-folder**: each array is created in a sub directory of the root **src** folder. By default, the directory is named _ArrayType_
-    - **\-\-enums-folder**: each enumeration is created in a sub directory of the root **src** folder. By default, the directory is named _EnumType_
-    - **\-\-services-folder**: each service class is created in a sub directory of the root **src** folder. By default, the directory is named _ServiceType_
+The Structs are all the classes that map the structs declared in the WSDL/schame of your SOAP Web Service. They contain properties you set to send a request. They also contain all the properties you receive from a response. These classes names are passed to the SoapClient class in order to have full automatic mapping of your parameters and responses.
+
+By default, these classes are generated under the `StructType` folder (which is used as namespace too).
+
+- Command line option name: `structs-folder`
+- Methods names:
+    - $options->`setStructsFolder`(string $folder)
+    - $generator->`setOptionStructsFolder`(string $folder)
+
+### Arrays folder
+
+The Arrays are all the classes that map the structs that contain only one property which is an array of any type of value declared in the WSDL/schame of your SOAP Web Service. They are used both in the request and the response. These classes names are passed to the SoapClient class in order to have full automatic mapping of your parameters and responses.
+
+By default, these classes are generated under the `ArrayType` folder (which is used as namespace too).
+
+- Command line option name: `arrays-folder`
+- Methods names:
+    - $options->`setArraysFolder`(string $folder)
+    - $generator->`setOptionArraysFolder`(string $folder)
+
+### Enums folder
+
+The Enums are all the classes that contain the enumerations values declared in the WSDL/schame of your SOAP Web Service as constants. They are used to help you define the value awaited by a property of Struct class.
+
+By default, these classes are generated under the `EnumType` folder (which is used as namespace too).
+
+- Command line option name: `enums-folder`
+- Methods names:
+    - $options->`setEnumsFolder`(string $folder)
+    - $generator->`setOptionEnumsFolder`(string $folder)
+
+### Services folder
+
+The Services are all the classes that contain operations declared in the WSDL/schame of your SOAP Web Service. Operations are gathered using the beginning or the ending of the operation's name (see [Gather methods](#gather-methods) option).
+
+By default, these classes are generated under the `ServiceType` folder (which is used as namespace too).
+
+- Command line option name: `services-folder`
+- Methods names:
+    - $options->`setServicesFolder`(string $folder)
+    - $generator->`setOptionServicesFolder`(string $folder)
+
+    
 - _**Optional**_ operation gathering method, if you have **getList**, **getUsers**, **getData** and **setUser** as operations:
     - **\-\-gathermethods**:
         - **start** _(default)_: you'll have one **Get** class that contains the **getList**, **getUsers** and **getData** methods and another class **Set** that contains only the **setUser** method
