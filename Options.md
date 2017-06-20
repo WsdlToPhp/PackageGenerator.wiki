@@ -284,7 +284,7 @@ By default, these classes are generated under the `EnumType` folder (which is us
 
 ### Services folder
 
-The Services are all the classes that contain operations declared in the WSDL/schema of your SOAP Web Service. Operations are gathered using the beginning or the ending of the operation's name (see [Gather methods](#gather-methods) option).
+The Services are all the classes that contain operations declared in the WSDL/schema of your SOAP Web Service. Operations are gathered using the beginning or the ending of the operation's name (see [Gather operations methods](#gather-operations-methods) option).
 
 By default, these classes are generated under the `ServiceType` folder (which is used as namespace too).
 
