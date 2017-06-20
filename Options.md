@@ -1,9 +1,27 @@
-The generator comes with several options:
-- **Required** package configuration:
-    - **\-\-urlorpath**: path or url to get the WSDL
-    - **\-\-destination**: absolute path where the classes must be generated
-    - **\-\-composer-name**: must be present to define the composer name in the generated package's composer.json file (**only on standalone mode**, see **standalone** option)
-    - **\-\-force**: must be present to generate the package, otherwise you'll get the debug informations
+|                                                | Required |  Command line | GeneratorOptions method       | Generator method                    |
+|------------------------------------------------|:--------:|:-------------:|-------------------------------|-------------------------------------|
+| WSDL path or url                               |     X    |   urlorpath   | setOrigin(string $origin)     | setOptionOrigin(string $origin)     |
+| Destination                                    |     X    |  destination  | setDestination(string $dest)  | setOptionDestination(string $dest)  |
+| Composer name Required only if standalone=true |     X    | composer-name | setComposerName(string $name) | setOptionComposerName(string $name) |
+|                                                |          |               |                               |                                     |
+|                                                |          |               |                               |                                     |
+|                                                |          |               |                               |                                     |
+|                                                |          |               |                               |                                     |
+|                                                |          |               |                               |                                     |
+|                                                |          |               |                               |                                     |
+|                                                |          |               |                               |                                     |
+|                                                |          |               |                               |                                     |
+|                                                |          |               |                               |                                     |
+|                                                |          |               |                               |                                     |
+|                                                |          |               |                               |                                     |
+
+## urlorpath
+- **\-\-urlorpath**: path or url to get the WSDL
+- **\-\-destination**: absolute path where the classes must be generated
+- **\-\-composer-name**: must be present to define the composer name in the generated package's composer.json file (**only on standalone mode**, see **standalone** option)
+- **\-\-force**: must be present to generate the package, otherwise you'll get the debug informations
+
+# Class naming
 - _**Optional**_ generated class naming:
     - **\-\-prefix**: the classes name prefix, used as the main namespace
     - **\-\-suffix**: the classes name suffix, used as the main namespace if no prefix is defined
