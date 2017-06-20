@@ -38,7 +38,7 @@ This option is required in order to generate the composer.json file with a valid
     - $options->`setComposerName`(string $composerName)
     - $generator->`setOptionComposerName`(string $composerName)
 
-### Force generation
+### Force
 
 __/!\\ Command line only /!\\__
 
