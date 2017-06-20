@@ -1,6 +1,11 @@
 __Available options__
 
-- Required ones
+When a command line option name is indicated such as `composer-name`, you should be aware that it has to be prefixed with `--`:
+```bash
+$ wsdltophp --composer-name="my/sdk"
+```
+
+- Required options
     - [WSDL URL or path](#wsdl-url-or-path)
     - [Destination](#destination)
     - [Composer name](#composer-name)
@@ -9,7 +14,7 @@ __Available options__
     - [Prefix](#prefix)
     - [Suffix](#suffix)
 
-## Required ones
+## Required options
 
 ### WSDL URL or path
 
