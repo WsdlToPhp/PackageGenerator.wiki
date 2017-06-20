@@ -289,7 +289,7 @@ The generated Struct, Array and Service classes all inherit from base classes wh
 
 ### Struct
 
-By default, Struct classes inherit from the [`\WsdlToPhp\PackageBase\AbstractStructBase`](https://github.com/WsdlToPhp/PackageBase/blob/develop/src/AbstractStructBase.php) class. If you wish to implement you own base class, please read this [section](https://github.com/WsdlToPhp/PackageBase#abstractstructbase) first then provide the fully qualified name of your class to the option.
+By default, Struct classes inherit from the [`\WsdlToPhp\PackageBase\AbstractStructBase`](https://github.com/WsdlToPhp/PackageBase/blob/develop/src/AbstractStructBase.php) class. If you wish to implement your own base class, please read this [section](https://github.com/WsdlToPhp/PackageBase#abstractstructbase) first then provide the fully qualified name of your class to the option.
 
 - Command line options name: `struct`
 - Methods names:
@@ -298,13 +298,23 @@ By default, Struct classes inherit from the [`\WsdlToPhp\PackageBase\AbstractStr
 
 ### Struct array
 
-By default, Struct array classes inherit from the [`\WsdlToPhp\PackageBase\AbstractStructArrayBase`](https://github.com/WsdlToPhp/PackageBase/blob/develop/src/AbstractStructArrayBase.php) class. If you wish to implement you own base class, please read this [section](https://github.com/WsdlToPhp/PackageBase#abstractstructarraybase) first then provide the fully qualified name of your class to the option.
+By default, Struct array classes inherit from the [`\WsdlToPhp\PackageBase\AbstractStructArrayBase`](https://github.com/WsdlToPhp/PackageBase/blob/develop/src/AbstractStructArrayBase.php) class. If you wish to implement your own base class, please read this [section](https://github.com/WsdlToPhp/PackageBase#abstractstructarraybase) first then provide the fully qualified name of your class to the option.
 
 - Command line options name: `structarray`
 - Methods names:
     - $options->`setStructArrayClass`(string $class)
     - $generator->`setOptionStructArraylass`(string $class)
 
+### Soap client
+
+By default, Service classes inherit from the [`\WsdlToPhp\PackageBase\AbstractSoapClientBase`](https://github.com/WsdlToPhp/PackageBase/blob/develop/src/AbstractSoapClientBase.php) class. If you wish to implement your own base class, please read this [section](https://github.com/WsdlToPhp/PackageBase#abstractsoapclientbase) first then provide the fully qualified name of your class to the option.
+
+Just to understand when this option is useful, imagine you have a SOAP Web Service which does not handle certain XML tags added by the native PHP SoapClient class. Overridding the native PHP SoapClient class is possible so this option gives you the possibility to do so. In addition to providing you a way to implement generic methods for every Service class, if also provides you a way to use your own SoapClient class implementation. The best way to understand how it work, take a look to the PackageEws365 project that uses this feature with a [custom SoapClient base class](https://github.com/WsdlToPhp/PackageEws365/blob/develop/SoapClient/SoapClientBase.php) (from which every Service class inherit) and a [custom SoapClient class](https://github.com/WsdlToPhp/PackageEws365/blob/develop/SoapClient/SoapClient.php) (that inherits from the native PHP SoapClient class) in order to remove empty XML tags present in the XML request.
+
+- Command line options name: `soapclient`
+- Methods names:
+    - $options->`setSoapClientClass`(string $class)
+    - $generator->`setOptionSoapClientClass`(string $class)
 
 
 
