@@ -30,8 +30,8 @@ $ wsdltophp --composer-name="my/sdk"
     - [Services folder](#services-folder)
 - Classes inheritance
     - [Struct](#struct)
-    - [Struct Array](#struct-array)
-    - [Soap client](#soap-client)
+    - [StructArray](#structarray)
+    - [SoapClient](#soapclient)
 
 ## Required options
 
@@ -296,7 +296,7 @@ By default, Struct classes inherit from the [`\WsdlToPhp\PackageBase\AbstractStr
     - $options->`setStructClass`(string $class)
     - $generator->`setOptionStructClass`(string $class)
 
-### Struct array
+### StructArray
 
 By default, Struct array classes inherit from the [`\WsdlToPhp\PackageBase\AbstractStructArrayBase`](https://github.com/WsdlToPhp/PackageBase/blob/develop/src/AbstractStructArrayBase.php) class. If you wish to implement your own base class, please read this [section](https://github.com/WsdlToPhp/PackageBase#abstractstructarraybase) first then provide the fully qualified name of your class to the option.
 
@@ -305,7 +305,7 @@ By default, Struct array classes inherit from the [`\WsdlToPhp\PackageBase\Abstr
     - $options->`setStructArrayClass`(string $class)
     - $generator->`setOptionStructArraylass`(string $class)
 
-### Soap client
+### SoapClient
 
 By default, Service classes inherit from the [`\WsdlToPhp\PackageBase\AbstractSoapClientBase`](https://github.com/WsdlToPhp/PackageBase/blob/develop/src/AbstractSoapClientBase.php) class. If you wish to implement your own base class, please read this [section](https://github.com/WsdlToPhp/PackageBase#abstractsoapclientbase) first then provide the fully qualified name of your class to the option.
 
