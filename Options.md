@@ -1,20 +1,19 @@
-|                                                | Required |  Command line | GeneratorOptions method       | Generator method                    |
-|------------------------------------------------|:--------:|:-------------:|-------------------------------|-------------------------------------|
-| WSDL path or url                               |     X    |   urlorpath   | setOrigin(string $origin)     | setOptionOrigin(string $origin)     |
-| Destination                                    |     X    |  destination  | setDestination(string $dest)  | setOptionDestination(string $dest)  |
-| Composer name Required only if standalone=true |     X    | composer-name | setComposerName(string $name) | setOptionComposerName(string $name) |
-|                                                |          |               |                               |                                     |
-|                                                |          |               |                               |                                     |
-|                                                |          |               |                               |                                     |
-|                                                |          |               |                               |                                     |
-|                                                |          |               |                               |                                     |
-|                                                |          |               |                               |                                     |
-|                                                |          |               |                               |                                     |
-|                                                |          |               |                               |                                     |
-|                                                |          |               |                               |                                     |
-|                                                |          |               |                               |                                     |
-|                                                |          |               |                               |                                     |
-
+|                                                | Required |  Command line | Methods                                                           |
+|------------------------------------------------|:--------:|:-------------:|-------------------------------------------------------------------|
+| WSDL path or url                               |     X    |   urlorpath   | setOrigin(string $origin) setOptionOrigin(string $origin)         |
+| Destination                                    |     X    |  destination  | setDestination(string $dest) setOptionDestination(string $dest)   |
+| Composer name Required only if standalone=true |     X    | composer-name | setComposerName(string $name) setOptionComposerName(string $name) |
+|                                                |          |               |                                                                   |
+|                                                |          |               |                                                                   |
+|                                                |          |               |                                                                   |
+|                                                |          |               |                                                                   |
+|                                                |          |               |                                                                   |
+|                                                |          |               |                                                                   |
+|                                                |          |               |                                                                   |
+|                                                |          |               |                                                                   |
+|                                                |          |               |                                                                   |
+|                                                |          |               |                                                                   |
+|                                                |          |               |                                                                   |
 ## urlorpath
 - **\-\-urlorpath**: path or url to get the WSDL
 - **\-\-destination**: absolute path where the classes must be generated
