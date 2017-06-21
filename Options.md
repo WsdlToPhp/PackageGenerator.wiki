@@ -540,7 +540,7 @@ class EwsExchangeVersionType
 
 Composer settings option is useful when you generate a package with the [standalone](#standalone) option set to `true`. In this case, the `composer.json` file is generated with default values and the `composer update --verbose --optimize-autoloader --no-dev` command is executed.
 
-Imagine you need to disable tls (not safe) and you want to add the package `wsdltophp/wssecurity` into the `require` section (so it is fetched at the execution of the `composer update` command) of the generated `composer.json` file, you can do it this way:
+Imagine you need to disable tls (not safe) and you want to add the package `wsdltophp/wssecurity:~1.0` into the `require` section (so it is fetched at the execution of the `composer update` command) of the generated `composer.json` file, you can do it this way:
 - Command line usage:
 ```bash
 # take attention to the notation which is a sort of JSON notation such as path.to.the.section.key:value
@@ -556,7 +556,7 @@ $options->setComposerSettings([
 ]);
 
 /* @var Generator $generator */
-$generator->setComposerSettings([
+$generator->setOptionComposerSettings([
     "config.disable-tls" => true,
     "require.wsdltophp/wssecurity" => "~1.0",
 ]);
@@ -592,6 +592,85 @@ To conclude, in most case you won't need it but it's here if you need.
 
 
 ### Validation
+
+__By default__, every generated setter in the Struct classes contains a sanity check as soon the value is not typed as another generated class. This means string, bool, float and int types are always checked when you pass a value. In addition, other validations are present to ensure that you pass the correct value according to the specification of the schema. The sanity check rules are defined in the [File\Validation](/WsdlToPhp/PackageGenerator/tree/develop/src/File/Validation) namespace and force values of type:
+- fractionDigits: you MUST pass exactly a certain number of digits
+- length: you MUST pass a string/number with the exact length
+- maxExclusive: you MUST pass a number which is strictly inferior to the specified value
+- maxInclusive: you MUST pass a number which is inferior or equal to the specified value
+- maxLength: you MUST pass a string/number which has a length strictly inferior  to the specified value
+- minExclusive: you MUST pass a number which is strictly superior to the specified value
+- minInclusive: you MUST pass a number which is superior or equal to the specified value
+- minLength: you MUST pass a string/number which has a length strictly superior to the specified value
+- pattern: you MUST pass a string which match the specified regexp pattern
+- totalDigits: you MUST pass number that contains exactly the number of digits (negative, positive, decimal symbols are not taken into account) specified by the value
+- enumeration value: you MUST pass a value which is contained by a generated constants class for enumerations
+- array of values: you MUST pass an array containing only values of the specified value type
+
+So if you pass an invalid value, a native PHP [InvalidArgumentException](http://php.net/manual/fr/class.invalidargumentexception.php) with a dedicated message. There are some samples of generated methods:
+
+```php
+// a string is expected to be 1 character length at least 
+public function setImAddress($imAddress = null)
+{
+    // validation for constraint: minLength
+    if ((is_scalar($imAddress) && strlen($imAddress) < 1) || (is_array($imAddress) && count($imAddress) < 1)) {
+        throw new \InvalidArgumentException('Invalid length, please provide an array with 1 element(s) or a scalar of 1 character(s) at least', __LINE__);
+    }
+    // validation for constraint: string
+    if (!is_null($imAddress) && !is_string($imAddress)) {
+        throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($imAddress)), __LINE__);
+    }
+    $this->ImAddress = $imAddress;
+    return $this;
+}
+
+// an array of string is expected
+public function setEntry(array $entry = array())
+{
+    foreach ($entry as $additionalEntriesEntryItem) {
+        // validation for constraint: itemType
+        if (!is_string($additionalEntriesEntryItem)) {
+            throw new \InvalidArgumentException(sprintf('The Entry property can only contain items of string, "%s" given', is_object($additionalEntriesEntryItem) ? get_class($additionalEntriesEntryItem) : gettype($additionalEntriesEntryItem)), __LINE__);
+        }
+    }
+    $this->Entry = $entry;
+    return $this;
+}
+
+// an enumeration value is exepected from the \Ews\EnumType\EwsMonthNamesType constant class
+public function setMonth($month = null)
+{
+    // validation for constraint: enumeration
+    if (!\Ews\EnumType\EwsMonthNamesType::valueIsValid($month)) {
+        throw new \InvalidArgumentException(sprintf('Value "%s" is invalid, please use one of: %s', $month, implode(', ', \Ews\EnumType\EwsMonthNamesType::getValidValues())), __LINE__);
+    }
+    $this->Month = $month;
+    return $this;
+}
+
+// a string is expected to math the pattern
+public function setPersonId($personId = null)
+{
+    // validation for constraint: pattern
+    if (is_scalar($personId) && !preg_match('/[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}/', $personId)) {
+        throw new \InvalidArgumentException(sprintf('Invalid value, please provide a scalar value that matches "[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}", "%s" given', var_export($personId, true)), __LINE__);
+    }
+    // validation for constraint: string
+    if (!is_null($personId) && !is_string($personId)) {
+        throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($personId)), __LINE__);
+    }
+    $this->PersonId = $personId;
+    return $this;
+}
+```
+
+To conclude, if you're certain of the values you're passing (which can cause the SOAP Web Service to return you an error), you can avoid the validations rules to be generated by disabling this option.
+
+- Command line option name: `validation`
+- Methods names:
+    - $options->`setValidation`(bool $validation)
+    - $generator->`setOptionValidation`(bool $validation)
 
 ### Gather operations methods
 
