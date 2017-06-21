@@ -594,7 +594,7 @@ To conclude, in most case you won't need it but it's here if you need.
 ### Validation
 
 __By default__, every generated setter in the Struct classes contains a sanity check as soon the value is not typed as another generated class. This means string, bool, float and int types are always checked when you pass a value. In addition, other validations are present to ensure that you pass the correct value according to the specification of the schema. The sanity check rules are defined in the [File\Validation](/WsdlToPhp/PackageGenerator/tree/develop/src/File/Validation) namespace and force values of type:
-- __fractionDigits__: you MUST pass exactly a certain number of digits
+- __fractionDigits__: you MUST pass exactly a certain number of digits after the decimal symbol
 - __length__: you MUST pass a string/number with the exact length
 - __maxExclusive__: you MUST pass a number which is strictly inferior to the specified value
 - __maxInclusive__: you MUST pass a number which is inferior or equal to the specified value
