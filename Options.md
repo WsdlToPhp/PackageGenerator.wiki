@@ -559,8 +559,12 @@ $options->setComposerSettings([
 
 /* @var Generator $generator */
 $generator->setOptionComposerSettings([
-    "config.disable-tls" => true,
-    "require.wsdltophp/wssecurity" => "~1.0",
+    "config" => [
+        "disable-tls" => true,
+    ],
+    "require" => [
+        "wsdltophp/wssecurity" => "~1.0",
+    ],
 ]);
 ```
 This will generate this composer.json file (in part):
