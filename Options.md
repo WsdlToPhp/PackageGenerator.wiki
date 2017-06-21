@@ -366,7 +366,7 @@ Suppose you generate the package dynamically and you want to know when the packa
 - Command line usage : 
 ```bash
 $ wsdltophp --addcomments="date:2017/06/21" \
-            --addcomments="codeVersion:2017/06/21" \
+            --addcomments="codeVersion:1.3.2" \
             --addcomments="This has been generated from server 01"
 ```
 - Methods usage:
@@ -374,14 +374,14 @@ $ wsdltophp --addcomments="date:2017/06/21" \
 /* @var GeneratorOptions $options */
 $options->setAddComments([
     "date" => date("Y/m/d"),
-    "codeVersion" => MY_CODE_VERSION,
+    "codeVersion" => "1.3.2",
     "This has been generated from server 01",
 ]);
 
 /* @var Generator $generator */
 $generator->setOptionAddComments([
     "date" => date("Y-m-d"),
-    "codeVersion" => MY_CODE_VERSION,
+    "codeVersion" => "1.3.2",
     "This has been generated from server 01",
 ]);
 ```
