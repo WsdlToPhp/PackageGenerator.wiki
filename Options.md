@@ -404,6 +404,138 @@ This will generate a PHP Doc block such as:
 
 ### Constants naming
 
+Constants classes are generated to represent enumerations defined in a WSDL/schema.
+
+For example when the schema declares this:
+```xml
+<xs:simpleType name="ExchangeVersionType">
+ <xs:restriction base="xs:string">
+  <xs:enumeration value="Exchange2007" />
+  <xs:enumeration value="Exchange2007_SP1" />
+  <xs:enumeration value="Exchange2010" />
+  <xs:enumeration value="Exchange2010_SP1" />
+  <xs:enumeration value="Exchange2010_SP2" />
+  <xs:enumeration value="Exchange2013" />
+  <xs:enumeration value="Exchange2013_SP1" />
+  <xs:enumeration value="Exchange2015" />
+  <xs:enumeration value="V2_47" />
+ </xs:restriction>
+</xs:simpleType>
+```
+
+__By default__, you end up with a class like:
+```php
+namespace Ews\EnumType;
+
+class EwsExchangeVersionType
+{
+    /**
+     * Constant for value 'Exchange2007'
+     * @return string 'Exchange2007'
+     */
+    const VALUE_EXCHANGE_2007 = 'Exchange2007';
+    /**
+     * Constant for value 'Exchange2007_SP1'
+     * @return string 'Exchange2007_SP1'
+     */
+    const VALUE_EXCHANGE_2007_SP_1 = 'Exchange2007_SP1';
+    /**
+     * Constant for value 'Exchange2010'
+     * @return string 'Exchange2010'
+     */
+    const VALUE_EXCHANGE_2010 = 'Exchange2010';
+    /**
+     * Constant for value 'Exchange2010_SP1'
+     * @return string 'Exchange2010_SP1'
+     */
+    const VALUE_EXCHANGE_2010_SP_1 = 'Exchange2010_SP1';
+    /**
+     * Constant for value 'Exchange2010_SP2'
+     * @return string 'Exchange2010_SP2'
+     */
+    const VALUE_EXCHANGE_2010_SP_2 = 'Exchange2010_SP2';
+    /**
+     * Constant for value 'Exchange2013'
+     * @return string 'Exchange2013'
+     */
+    const VALUE_EXCHANGE_2013 = 'Exchange2013';
+    /**
+     * Constant for value 'Exchange2013_SP1'
+     * @return string 'Exchange2013_SP1'
+     */
+    const VALUE_EXCHANGE_2013_SP_1 = 'Exchange2013_SP1';
+    /**
+     * Constant for value 'Exchange2015'
+     * @return string 'Exchange2015'
+     */
+    const VALUE_EXCHANGE_2015 = 'Exchange2015';
+    /**
+     * Constant for value 'V2_47'
+     * @return string 'V2_47'
+     */
+    const VALUE_V_2_47 = 'V2_47';
+    ...
+```
+
+But you can decide to end up with this class:
+```php
+namespace Ews\EnumType;
+
+class EwsExchangeVersionType
+{
+    /**
+     * Constant for value 'Exchange2007'
+     * @return string 'Exchange2007'
+     */
+    const ENUM_VALUE_1 = 'Exchange2007';
+    /**
+     * Constant for value 'Exchange2007_SP1'
+     * @return string 'Exchange2007_SP1'
+     */
+    const ENUM_VALUE_2 = 'Exchange2007_SP1';
+    /**
+     * Constant for value 'Exchange2010'
+     * @return string 'Exchange2010'
+     */
+    const ENUM_VALUE_3 = 'Exchange2010';
+    /**
+     * Constant for value 'Exchange2010_SP1'
+     * @return string 'Exchange2010_SP1'
+     */
+    const ENUM_VALUE_4 = 'Exchange2010_SP1';
+    /**
+     * Constant for value 'Exchange2010_SP2'
+     * @return string 'Exchange2010_SP2'
+     */
+    const ENUM_VALUE_5 = 'Exchange2010_SP2';
+    /**
+     * Constant for value 'Exchange2013'
+     * @return string 'Exchange2013'
+     */
+    const ENUM_VALUE_6 = 'Exchange2013';
+    /**
+     * Constant for value 'Exchange2013_SP1'
+     * @return string 'Exchange2013_SP1'
+     */
+    const ENUM_VALUE_7 = 'Exchange2013_SP1';
+    /**
+     * Constant for value 'Exchange2015'
+     * @return string 'Exchange2015'
+     */
+    const ENUM_VALUE_7 = 'Exchange2015';
+    /**
+     * Constant for value 'V2_47'
+     * @return string 'V2_47'
+     */
+    const ENUM_VALUE_8 = 'V2_47';
+    ...
+```
+
+- Command line option name: `genericconstants`
+- Methods names:
+    - $options->`setGenericConstantsName`(bool $generic)
+    - $generator->`setOptionGenericConstantsName`(bool $generic)
+
 ### Composer settings
 
 ### Validation
