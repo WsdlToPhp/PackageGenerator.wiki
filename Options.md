@@ -538,6 +538,59 @@ class EwsExchangeVersionType
 
 ### Composer settings
 
+Composer settings option is useful when you generate a package with the [standalone](#standalone) option set to `true`. In this case, the `composer.json` file is generated with default values and the `composer update --verbose --optimize-autoloader --no-dev` command is executed.
+
+Imagine you need to disable tls (not safe) and you want to add the package `wsdltophp/wssecurity` into the `require` section (so it is fetched at the execution of the `composer update` command) of the generated `composer.json` file, you can do it this way:
+- Command line usage:
+```bash
+# take attention to the notation which is a sort of JSON notation such as path.to.the.section.key:value
+$ wsdltophp --composer-settings="config.disable-tls:true" \
+            --composer-settings="require.wsdltophp/wssecurity:~1.0"
+```
+- Methods usage:
+```php
+/* @var GeneratorOptions $options */
+$options->setComposerSettings([
+    "config.disable-tls:true",
+    "require.wsdltophp/wssecurity:~1.0",
+]);
+
+/* @var Generator $generator */
+$generator->setComposerSettings([
+    "config.disable-tls" => true,
+    "require.wsdltophp/wssecurity" => "~1.0",
+]);
+```
+This will generate this composer.json file (in part):
+```json
+{
+    "name": "wsdltophp/ews",
+    "description": "Package generated from main.wsdl using wsdltophp/packagegenerator",
+    "require": {
+        "php": ">=5.3.3",
+        "ext-soap": "*",
+        "wsdltophp/packagebase": "~1.0",
+        "wsdltophp/wssecurity": "~1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "": "./src/"
+        }
+    },
+    "config": {
+        "disable-tls": true
+    }
+}
+```
+
+To conclude, in most case you won't need it but it's here if you need.
+
+- Command line option name: `composer-settings`
+- Methods names:
+    - $options->`setComposerSettings`(array $settings)
+    - $generator->`setOptionComposerSettings`(array $settings)
+
+
 ### Validation
 
 ### Gather operations methods
