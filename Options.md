@@ -296,11 +296,11 @@ By default, these classes are generated under the `ServiceType` folder (which is
 
 ## Classes inheritance
 
-The generated Struct, Array and Service classes all inherit from base classes which are defined by the [PackageBase](https://github.com/WsdlToPhp/PackageBase) project. This inheritance is used to ensure the homogeneity of these classes. In addition, they provide additional useful base behaviors.
+The generated Struct, Array and Service classes all inherit from base classes which are defined by the [PackageBase](/WsdlToPhp/PackageBase) project. This inheritance is used to ensure the homogeneity of these classes. In addition, they provide additional useful base behaviors.
 
 ### Struct
 
-By default, Struct classes inherit from the [`\WsdlToPhp\PackageBase\AbstractStructBase`](https://github.com/WsdlToPhp/PackageBase/blob/develop/src/AbstractStructBase.php) class. If you wish to implement your own base class, please read this [section](https://github.com/WsdlToPhp/PackageBase#abstractstructbase) first then provide the fully qualified name of your class to the option.
+By default, Struct classes inherit from the [`\WsdlToPhp\PackageBase\AbstractStructBase`](/WsdlToPhp/PackageBase/blob/develop/src/AbstractStructBase.php) class. If you wish to implement your own base class, please read this [section](/WsdlToPhp/PackageBase#abstractstructbase) first then provide the fully qualified name of your class to the option.
 
 - Command line option name: `struct`
 - Methods names:
@@ -309,7 +309,7 @@ By default, Struct classes inherit from the [`\WsdlToPhp\PackageBase\AbstractStr
 
 ### StructArray
 
-By default, Struct array classes inherit from the [`\WsdlToPhp\PackageBase\AbstractStructArrayBase`](https://github.com/WsdlToPhp/PackageBase/blob/develop/src/AbstractStructArrayBase.php) class. If you wish to implement your own base class, please read this [section](https://github.com/WsdlToPhp/PackageBase#abstractstructarraybase) first then provide the fully qualified name of your class to the option.
+By default, Struct array classes inherit from the [`\WsdlToPhp\PackageBase\AbstractStructArrayBase`](/WsdlToPhp/PackageBase/blob/develop/src/AbstractStructArrayBase.php) class. If you wish to implement your own base class, please read this [section](/WsdlToPhp/PackageBase#abstractstructarraybase) first then provide the fully qualified name of your class to the option.
 
 - Command line option name: `structarray`
 - Methods names:
@@ -318,9 +318,9 @@ By default, Struct array classes inherit from the [`\WsdlToPhp\PackageBase\Abstr
 
 ### SoapClient
 
-By default, Service classes inherit from the [`\WsdlToPhp\PackageBase\AbstractSoapClientBase`](https://github.com/WsdlToPhp/PackageBase/blob/develop/src/AbstractSoapClientBase.php) class. If you wish to implement your own base class, please read this [section](https://github.com/WsdlToPhp/PackageBase#abstractsoapclientbase) first then provide the fully qualified name of your class to the option.
+By default, Service classes inherit from the [`\WsdlToPhp\PackageBase\AbstractSoapClientBase`](/WsdlToPhp/PackageBase/blob/develop/src/AbstractSoapClientBase.php) class. If you wish to implement your own base class, please read this [section](/WsdlToPhp/PackageBase#abstractsoapclientbase) first then provide the fully qualified name of your class to the option.
 
-Just to understand when this option is useful, imagine you have a SOAP Web Service which does not handle certain XML tags added by the native PHP SoapClient class. Overridding the native PHP SoapClient class is possible so this option gives you the possibility to do so. In addition to providing you a way to implement generic methods for every Service class, it also provides you a way to use your own SoapClient class implementation. The best way to understand how it works is to take a look to the [PackageEws365](https://github.com/WsdlToPhp/PackageEws365) project that uses this feature with a [custom SoapClient base class](https://github.com/WsdlToPhp/PackageEws365/blob/develop/SoapClient/SoapClientBase.php) (from which every Service class inherit) and a [custom SoapClient class](https://github.com/WsdlToPhp/PackageEws365/blob/develop/SoapClient/SoapClient.php) (that inherits from the native PHP SoapClient class) in order to remove empty XML tags present in the XML request.
+Just to understand when this option is useful, imagine you have a SOAP Web Service which does not handle certain XML tags added by the native PHP SoapClient class. Overridding the native PHP SoapClient class is possible so this option gives you the possibility to do so. In addition to providing you a way to implement generic methods for every Service class, it also provides you a way to use your own SoapClient class implementation. The best way to understand how it works is to take a look to the [PackageEws365](/WsdlToPhp/PackageEws365) project that uses this feature with a [custom SoapClient base class](/WsdlToPhp/PackageEws365/blob/develop/SoapClient/SoapClientBase.php) (from which every Service class inherit) and a [custom SoapClient class](/WsdlToPhp/PackageEws365/blob/develop/SoapClient/SoapClient.php) (that inherits from the native PHP SoapClient class) in order to remove empty XML tags present in the XML request.
 
 - Command line option name: `soapclient`
 - Methods names:
@@ -704,7 +704,7 @@ It's based on the __beginning__ (value = `start` or GeneratorOptions::VALUE_STAR
 
 ### Generate tutorial
 
-__By default__, the tutorial file is auto generated and holds all the possible operations you can call and all the setSoapHeader* methods you can call contained by the Service class whether it is needed or not. You can consider the tutorial.php file as a good stater kit to your development. You can take a look into the [tutorial.php](https://github.com/WsdlToPhp/PackageEws365/blob/develop/tutorial.php) file of the [PackageEws365](https://github.com/WsdlToPhp/PackageEws365) package.
+__By default__, the tutorial file is auto generated and holds all the possible operations you can call and all the setSoapHeader* methods you can call contained by the Service class whether it is needed or not. You can consider the tutorial.php file as a good stater kit to your development. You can take a look into the [tutorial.php](/WsdlToPhp/PackageEws365/blob/develop/tutorial.php) file of the [PackageEws365](/WsdlToPhp/PackageEws365) package.
 
 - Command line option name: `gentutorial`
 - Methods names:
@@ -718,8 +718,8 @@ Depending on your usage, a default options file is used allowing to define your 
 Using the command line, the option-file-to-use determination is made checking if the file exists:
 - Does the `config` argument has been used with a valid file path? Use it if so, otherwise,
     - In the current command line directory, is there a `wsdltophp.yml` file? Use it if so, otherwise,
-        - In the current command line directory, is there a [`wsdltophp.yml.dist`](https://github.com/WsdlToPhp/PackageGenerator/blob/develop/wsdltophp.yml.dist) file? Use it if so, otherwise,
-            - __By default__, the [generator_options.yml](https://github.com/WsdlToPhp/PackageGenerator/blob/develop/src/resources/config/generator_options.yml) is used by the GeneratorOptions class
+        - In the current command line directory, is there a [`wsdltophp.yml.dist`](/WsdlToPhp/PackageGenerator/blob/develop/wsdltophp.yml.dist) file? Use it if so, otherwise,
+            - __By default__, the [generator_options.yml](/WsdlToPhp/PackageGenerator/blob/develop/src/resources/config/generator_options.yml) is used by the GeneratorOptions class
 
 This means you can create your proper configuration file and use it.
 
