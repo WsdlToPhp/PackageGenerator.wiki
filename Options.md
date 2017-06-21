@@ -425,7 +425,7 @@ For example when the schema declares this:
 </xs:simpleType>
 ```
 
-__By default__, you end up with a class like:
+__By default__ (value = `true`), you end up with a class like:
 ```php
 namespace Ews\EnumType;
 
