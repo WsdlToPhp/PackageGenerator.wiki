@@ -558,6 +558,7 @@ $options->setComposerSettings([
 ]);
 
 /* @var Generator $generator */
+// This is another way to pass the settings which can be passed to the $options->setComposerSettings() method too
 $generator->setOptionComposerSettings([
     "config" => [
         "disable-tls" => true,
