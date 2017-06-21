@@ -607,7 +607,7 @@ __By default__, every generated setter in the Struct classes contains a sanity c
 - __enumeration value__: you MUST pass a value which is contained by a generated constants class for enumerations
 - __array of values__: you MUST pass an array containing only values of the specified value type
 
-So if you pass an invalid value, a native PHP [InvalidArgumentException](http://php.net/manual/fr/class.invalidargumentexception.php) with a dedicated message. There are some samples of generated methods:
+So if you pass an invalid value, a native PHP [InvalidArgumentException](http://php.net/manual/fr/class.invalidargumentexception.php) with a dedicated message is throwned. There are some samples of generated methods:
 
 ```php
 // a string is expected to be 1 character length at least 
