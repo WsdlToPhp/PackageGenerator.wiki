@@ -358,7 +358,7 @@ To conclude, you can specify the namespace with a value like `Ews` or `Package\E
 
 ### Classes comments
 
-Class comments allows to add annotations with a value or simply a comment into every generated classes' PHP Doc block of the file.
+Classes comments allows to add annotations with a value or simply a comment into every generated classes' PHP Doc block of the file.
 
 Suppose you generate the package dynamically and you want to know when the package has been generated, with which version of your code it has been generated and you want to add your own description, you can add `@date` and `@codeVersion` annotations with your own value such as:
 - Command line usage : 
