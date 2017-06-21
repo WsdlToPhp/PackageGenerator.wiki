@@ -652,7 +652,7 @@ public function setMonth($month = null)
 }
 ```
 ```php
-// a string is expected to math the pattern
+// a string is expected to match the pattern
 public function setPersonId($personId = null)
 {
     // validation for constraint: pattern
@@ -676,6 +676,31 @@ To conclude, if you're certain of the values you're passing (which can cause the
     - $generator->`setOptionValidation`(bool $validation)
 
 ### Gather operations methods
+
+The operations are named such as they are logical and represent the action you want to execute. To help find the method according to the operation you must call and to lighten the Service classes, the methods are generated into different classes based on the name of the operation.
+Imagine you have these operations:
+- AddDelegate
+- AddNewImContactToGroup
+- ArchiveItem
+- GetStreamingEvents
+- GetItem
+
+You'll end up with 3 classes:
+- __ServiceType\Add__ with these methods:
+    - AddDelegate
+    - AddNewImContactToGroup
+- __ServiceType\Archive__ with these methods:
+    - ArchiveItem
+- __ServiceType\Get__ with these methods:
+    - GetStreamingEvents
+    - GetItem
+
+It's based on the __beginning__ (value = `start` or GeneratorOptions::VALUE_START) of the operation name. With the same logic, you can choose to name the classes based on the __ending__ (value = `end` or GeneratorOptions::VALUE_END) of the operation name. Finally, you can also decide to not take into account the operation name in order to generate only one Service class that contain all the methods representing all the operations (value = `none` or GeneratorOptions::VALUE_NONE).
+
+- Command line option name: `gathermethods`
+- Methods names:
+    - $options->`setGatherMethods`(string $validation)
+    - $generator->`setOptionGatherMethods`(string $validation)
 
 ### Generate tutorial
 
