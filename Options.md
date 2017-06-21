@@ -238,7 +238,8 @@ If you want to rename the `src` directory, then pass the string you want.
 
 ### Category
 
-This option is an old one that allows to switch between 2 modes:
+This option is an old option that allows to switch between 2 modes:
+
 - generate all the classes under their type directory (value = `cat` or GeneratorOptions::VALUE_CAT)
 - generate all the classes at the same level (value = `none` or GeneratorOptions::VALUE_NONE)
 
@@ -330,9 +331,76 @@ Just to understand when this option is useful, imagine you have a SOAP Web Servi
 
 ### Standalone
 
+This option allows you to generate the package with two different perspectives:
+
+- **standalone** (*default behaviour*): this means the package is generated as an independent project with its own `composer.json` file. At the end of the generation, the root directory where the package has been generated will contain the `composer.json`, the `composer.lock` file and the `vendor` directory. So you can create a php file, add `require_once __DIR__ . '/vendor/autoload.php';`, then start using the generated classes.
+- **not standalone**: this means the package is generated as part of an existing project using its own `composer.json` file. So if you specified the [namespace](#namespace) option with `Ews` for example, you need to add something like `"Ews\\": "/destination_option_value/src/",` in the `autoload` > `psr-4` section of your existing `composer.json` file.
+
+- Command line options name: `standalone`
+- Methods names:
+    - $options->`setStandalone`(bool $standalone)
+    - $generator->`setOptionStandalone`(bool $standalone)
+
 ### Namespace
 
+This option is useful in several cases:
+- The operations/structs uses a reserved PHP keyword or function name, this allows to avoid the class name or the method name to be replaced by a safe name,
+- You want to generated the package into an existing namespace of yours without having to edit your `composer.json`,
+- You simply can't stand classes without a namespace,
+- Etc.
+
+To conclude, you can specify the namespace with a value like `Ews` or `Package\Ews`.
+
+- Command line options name: `namespace`
+- Methods names:
+    - $options->`setNamespace`(string $namespace)
+    - $generator->`setOptionNamespace`(string $namespace)
+
 ### Classes comments
+
+Class comments allows to add annotations with a value or simply a comment into every generated classes' PHP Doc block of the file.
+
+Suppose you generate the package dynamically and you want to know when the package has been generated, with which version of your code it has been generated and you want to add your own description, you can add `@date` and `@codeVersion` annotations with your own value such as:
+- Command line usage : 
+```bash
+$ wsdltophp --addcomments="date:2017/06/21" \
+            --addcomments="codeVersion:2017/06/21" \
+            --addcomments="This has been generated from server 01"
+```
+- Methods usage:
+```php
+/* @var GeneratorOptions $options */
+$options->setAddComments([
+    "date" => date("Y/m/d"),
+    "codeVersion" => MY_CODE_VERSION,
+    "This has been generated from server 01",
+]);
+
+/* @var Generator $generator */
+$generator->setOptionAddComments([
+    "date" => date("Y-m-d"),
+    "codeVersion" => MY_CODE_VERSION,
+    "This has been generated from server 01",
+]);
+```
+
+This will generate a PHP Doc block such as:
+```php
+
+/**
+ * This class stands for Add ServiceType
+ * @package Ews
+ * @subpackage Services
+ * @date 2017/06/21
+ * @codeVersion 1.3.2
+ * This has been generated from server 01
+ */
+```
+
+- Command line options name: `addcomments`
+- Methods names:
+    - $options->`setAddComments`(array $comments)
+    - $generator->`setOptionAddComments`(array $comments)
 
 ### Constants naming
 
