@@ -302,7 +302,7 @@ The generated Struct, Array and Service classes all inherit from base classes wh
 
 By default, Struct classes inherit from the [`\WsdlToPhp\PackageBase\AbstractStructBase`](https://github.com/WsdlToPhp/PackageBase/blob/develop/src/AbstractStructBase.php) class. If you wish to implement your own base class, please read this [section](https://github.com/WsdlToPhp/PackageBase#abstractstructbase) first then provide the fully qualified name of your class to the option.
 
-- Command line options name: `struct`
+- Command line option name: `struct`
 - Methods names:
     - $options->`setStructClass`(string $class)
     - $generator->`setOptionStructClass`(string $class)
@@ -311,7 +311,7 @@ By default, Struct classes inherit from the [`\WsdlToPhp\PackageBase\AbstractStr
 
 By default, Struct array classes inherit from the [`\WsdlToPhp\PackageBase\AbstractStructArrayBase`](https://github.com/WsdlToPhp/PackageBase/blob/develop/src/AbstractStructArrayBase.php) class. If you wish to implement your own base class, please read this [section](https://github.com/WsdlToPhp/PackageBase#abstractstructarraybase) first then provide the fully qualified name of your class to the option.
 
-- Command line options name: `structarray`
+- Command line option name: `structarray`
 - Methods names:
     - $options->`setStructArrayClass`(string $class)
     - $generator->`setOptionStructArraylass`(string $class)
@@ -322,7 +322,7 @@ By default, Service classes inherit from the [`\WsdlToPhp\PackageBase\AbstractSo
 
 Just to understand when this option is useful, imagine you have a SOAP Web Service which does not handle certain XML tags added by the native PHP SoapClient class. Overridding the native PHP SoapClient class is possible so this option gives you the possibility to do so. In addition to providing you a way to implement generic methods for every Service class, it also provides you a way to use your own SoapClient class implementation. The best way to understand how it works is to take a look to the [PackageEws365](https://github.com/WsdlToPhp/PackageEws365) project that uses this feature with a [custom SoapClient base class](https://github.com/WsdlToPhp/PackageEws365/blob/develop/SoapClient/SoapClientBase.php) (from which every Service class inherit) and a [custom SoapClient class](https://github.com/WsdlToPhp/PackageEws365/blob/develop/SoapClient/SoapClient.php) (that inherits from the native PHP SoapClient class) in order to remove empty XML tags present in the XML request.
 
-- Command line options name: `soapclient`
+- Command line option name: `soapclient`
 - Methods names:
     - $options->`setSoapClientClass`(string $class)
     - $generator->`setOptionSoapClientClass`(string $class)
@@ -336,7 +336,7 @@ This option allows you to generate the package with two different perspectives:
 - **standalone** (*default behaviour*): this means the package is generated as an independent project with its own `composer.json` file. At the end of the generation, the root directory where the package has been generated will contain the `composer.json`, the `composer.lock` file and the `vendor` directory. So you can create a php file, add `require_once __DIR__ . '/vendor/autoload.php';`, then start using the generated classes.
 - **not standalone**: this means the package is generated as part of an existing project using its own `composer.json` file. So if you specified the [namespace](#namespace) option with `Ews` for example, you need to add something like `"Ews\\": "/destination_option_value/src/",` in the `autoload` > `psr-4` section of your existing `composer.json` file.
 
-- Command line options name: `standalone`
+- Command line option name: `standalone`
 - Methods names:
     - $options->`setStandalone`(bool $standalone)
     - $generator->`setOptionStandalone`(bool $standalone)
@@ -351,7 +351,7 @@ This option is useful in several cases:
 
 To conclude, you can specify the namespace with a value like `Ews` or `Package\Ews`.
 
-- Command line options name: `namespace`
+- Command line option name: `namespace`
 - Methods names:
     - $options->`setNamespace`(string $namespace)
     - $generator->`setOptionNamespace`(string $namespace)
@@ -397,7 +397,7 @@ This will generate a PHP Doc block such as:
  */
 ```
 
-- Command line options name: `addcomments`
+- Command line option name: `addcomments`
 - Methods names:
     - $options->`setAddComments`(array $comments)
     - $generator->`setOptionAddComments`(array $comments)
