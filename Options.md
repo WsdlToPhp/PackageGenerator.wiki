@@ -695,7 +695,7 @@ You'll end up with 3 classes:
     - GetStreamingEvents
     - GetItem
 
-It's based on the __beginning__ (value = `start` or GeneratorOptions::VALUE_START) of the operation name. With the same logic, you can choose to name the classes based on the __ending__ (value = `end` or GeneratorOptions::VALUE_END) of the operation name. Finally, you can also decide to not take into account the operation name in order to generate only one Service class that contain all the methods representing all the operations (value = `none` or GeneratorOptions::VALUE_NONE).
+It's based on the __beginning__ (value = `start` or GeneratorOptions::VALUE_START) of the operation name. With the same logic, you can choose to name the classes based on the __ending__ (value = `end` or GeneratorOptions::VALUE_END) of the operation name. Finally, you can also decide to not take into account the operation name in order to generate only one Service class that contains all the methods representing all the operations (value = `none` or GeneratorOptions::VALUE_NONE).
 
 - Command line option name: `gathermethods`
 - Methods names:
@@ -703,6 +703,13 @@ It's based on the __beginning__ (value = `start` or GeneratorOptions::VALUE_STAR
     - $generator->`setOptionGatherMethods`(string $validation)
 
 ### Generate tutorial
+
+__By default__, the tutorial file is auto generated and holds all the possible operations you can call and all the setSoapHeader* methods you can call contained by the Service class whether it is needed or not. You can consider the tutorial.php file as a good stater kit to your development. You can take a look into the [tutorial.php](https://github.com/WsdlToPhp/PackageEws365/blob/develop/tutorial.php) file of the [PackageEws365](https://github.com/WsdlToPhp/PackageEws365) package.
+
+- Command line option name: `gentutorial`
+- Methods names:
+    - $options->`setGenerateTutorialFile`(bool $tutorial)
+    - $generator->`setOptionGenerateTutorialFile`(bool $tutorial)
 
 ### Generation options
     
