@@ -712,29 +712,22 @@ __By default__, the tutorial file is auto generated and holds all the possible o
     - $generator->`setOptionGenerateTutorialFile`(bool $tutorial)
 
 ### Generation options
-    
-- _**Optional**_ operation gathering method, if you have **getList**, **getUsers**, **getData** and **setUser** as operations:
-    - **\-\-gathermethods**:
-        - **start** _(default)_: you'll have one **Get** class that contains the **getList**, **getUsers** and **getData** methods and another class **Set** that contains only the **setUser** method
-        - **none**: you'll have only one class that contains all the methods **getList**, **getUsers**, **getData** and **setUser** methods
-        - **end**, you'll have 4 classes:
-            - **List** that contains the **getList** method,
-            - **User** that contains the **setUser** method,
-            - **Users** that contains the **getUsers** method,
-            - **Data** that contains the **getData** method
-- _**Optional**_ generated classes namespace and inheritance:
-    - **\-\-namespace**: prefix classes' main namespace with your namespace
-    - **\-\-standalone** _(default: ```true```)_: enables/disables the installation of the [PackageBase](https://packagist.org/packages/wsdltophp/packagebase) package that contains the base class from which StructType, ArrayType and ServiceType classes inherit. If enabled, you MUST provide the ```composer-name``` option
-- _**Optional**_ various other options:
-    - **\-\-gentutorial** _(default: ```true```)_: enables/disables the tutorial file generation
-    - **\-\-validation** _(default: ```true```)_: enables/disables the generation of validation rules in every setter
-    - **\-\-genericconstants** _(default: ```false```)_: enables/disables the naming of the constants (_enumerations_) with the constant value or as a generic name:
-        - **true**: ```const VALUE_DEFAULT = 'Default'```
-        - **false**: ```const ENUM_VALUE_0 = 'Default'```
-    - **\-\-addcomments**: allow to add PHP comments to classes' PHP DocBlock _(mulitple values allowed)_
-    - **\-\-composer-settings**: allow to add settings to the generated composer.json file _(mulitple values allowed)_
-- _**Optional**_ configuration file to use. It loads it first, then take into account the option you pass in the command line. By default, it uses:
-    - **\-\-config**: the path to any configuration file you want anywhere you want
-    - the **wsdltophp.yml.dist** (provided with the source code) file located under the root folder OTHERWISE
-    - the **wsdltophp.yml** file (your own file) located under the root folder OTHERWISE
-    - the default configuration file located at **[src/resources/config/generator_options.yml](src/resources/config/generator_options.yml)**
+
+Depending on your usage, a default options file is used allowing to define your own options file in order to re-use it each time you need to generate a package with the same options.
+
+Using the command line, the option file to use determination is made checking if the file exists:
+- Does the `config` argument has been used with a valid file path? Use it if so, otherwise,
+    - In the current command line directory, is there a `wsdltophp.yml` file? Use it if so, otherwise,
+        - In the current command line directory, is there a [`wsdltophp.yml.dist`](https://github.com/WsdlToPhp/PackageGenerator/blob/develop/wsdltophp.yml.dist) file? Use it if so, otherwise,
+            - By default, the [generator_options.yml](https://github.com/WsdlToPhp/PackageGenerator/blob/develop/src/resources/config/generator_options.yml) is used
+
+This means you can create your proper configuration file and use it.
+
+- Command line option name: `config`.
+- With PHP:
+```php
+// Create an instance with your configuration file
+$options = GeneratorOptions::instance("/path/my_generator_options_for_this_package.yml");
+// Pass the instance to the generator
+$generator = new Generator($options);
+```
