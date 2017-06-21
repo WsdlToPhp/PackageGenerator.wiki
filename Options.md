@@ -624,7 +624,8 @@ public function setImAddress($imAddress = null)
     $this->ImAddress = $imAddress;
     return $this;
 }
-
+```
+```php
 // an array of string is expected
 public function setEntry(array $entry = array())
 {
@@ -637,7 +638,8 @@ public function setEntry(array $entry = array())
     $this->Entry = $entry;
     return $this;
 }
-
+```
+```php
 // an enumeration value is exepected from the \Ews\EnumType\EwsMonthNamesType constant class
 public function setMonth($month = null)
 {
@@ -648,7 +650,8 @@ public function setMonth($month = null)
     $this->Month = $month;
     return $this;
 }
-
+```
+```php
 // a string is expected to math the pattern
 public function setPersonId($personId = null)
 {
