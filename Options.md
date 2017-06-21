@@ -605,7 +605,7 @@ __By default__ (value = `true`), every generated setter in the Struct classes co
 - __minInclusive__: you MUST pass a number which is superior or equal to the specified value
 - __minLength__: you MUST pass a string/number which has a length strictly superior to the specified value
 - __pattern__: you MUST pass a string which match the specified regexp pattern
-- __totalDigits__: you MUST pass number that contains exactly the number of digits (negative, positive, decimal symbols are not taken into account) specified by the value
+- __totalDigits__: you MUST pass a number that contains exactly the number of digits (negative, positive, decimal symbols are not taken into account) specified by the value
 - __enumeration value__: you MUST pass a value which is contained by a generated constants class for enumerations
 - __array of values__: you MUST pass an array containing only values of the specified value type
 
