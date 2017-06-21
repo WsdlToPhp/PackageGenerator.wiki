@@ -677,7 +677,7 @@ To conclude, if you're certain of the values you're passing (which can cause the
 
 ### Gather operations methods
 
-The operations are named such as they are logical and represent the action you want to execute. To help find the method according to the operation you must call and to lighten the Service classes, the methods are generated into different classes based on the name of the operation.
+The operations are named such as they are logical and represent the action you want to execute. In order to help you find the method according to the operation and in order to lighten the Service classes, the methods are generated in different classes based on the name of the operation.
 Imagine you have these operations:
 - AddDelegate
 - AddNewImContactToGroup
