@@ -347,7 +347,7 @@ To conclude, knowing this you certainly now know if you need to enable the stand
 
 This option is useful in several cases:
 - The operations/structs uses a reserved PHP keyword or function name, this allows to avoid the class name or the method name to be replaced by a safe name,
-- You want to generated the package into an existing namespace of yours without having to edit your `composer.json`,
+- You want to generate the package into an existing namespace of yours without having to edit your `composer.json`,
 - You simply can't stand classes without a namespace,
 - Etc.
 
