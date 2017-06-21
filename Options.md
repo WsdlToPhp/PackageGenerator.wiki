@@ -719,7 +719,7 @@ Using the command line, the option-file-to-use determination is made checking if
 - Does the `config` argument has been used with a valid file path? Use it if so, otherwise,
     - In the current command line directory, is there a `wsdltophp.yml` file? Use it if so, otherwise,
         - In the current command line directory, is there a [`wsdltophp.yml.dist`](https://github.com/WsdlToPhp/PackageGenerator/blob/develop/wsdltophp.yml.dist) file? Use it if so, otherwise,
-            - By default, the [generator_options.yml](https://github.com/WsdlToPhp/PackageGenerator/blob/develop/src/resources/config/generator_options.yml) is used
+            - __By default__, the [generator_options.yml](https://github.com/WsdlToPhp/PackageGenerator/blob/develop/src/resources/config/generator_options.yml) is used by the GeneratorOptions class
 
 This means you can create your proper configuration file and use it.
 
