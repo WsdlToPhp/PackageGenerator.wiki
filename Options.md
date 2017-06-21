@@ -243,7 +243,7 @@ This option is an old option that allows to switch between 2 modes:
 - generate all the classes under their type directory (value = `cat` or GeneratorOptions::VALUE_CAT)
 - generate all the classes at the same level (value = `none` or GeneratorOptions::VALUE_NONE)
 
-By default, the value of this option is set to `cat`.
+__By default__, the value of this option is set to `cat`.
 
 - Command line option name: `category`
 - Methods names:
@@ -333,7 +333,7 @@ Just to understand when this option is useful, imagine you have a SOAP Web Servi
 
 This option allows you to generate the package with two different perspectives:
 
-- **standalone** (*default behaviour*): this means the package is generated as an independent project with its own `composer.json` file. At the end of the generation, the root directory where the package has been generated will contain the `composer.json`, the `composer.lock` file and the `vendor` directory. So you can create a php file, add `require_once __DIR__ . '/vendor/autoload.php';`, then start using the generated classes.
+- **standalone** (*default mode*): this means the package is generated as an independent project with its own `composer.json` file. At the end of the generation, the root directory where the package has been generated will contain the `composer.json`, the `composer.lock` file and the `vendor` directory. So you can create a php file, add `require_once __DIR__ . '/vendor/autoload.php';`, then start using the generated classes.
 - **not standalone**: this means the package is generated as part of an existing project using its own `composer.json` file. So if you specified the [namespace](#namespace) option with `Ews` for example, you need to add something like `"Ews\\": "/destination_option_value/src/",` in the `autoload` > `psr-4` section of your existing `composer.json` file.
 
 To conclude, knowing this you certainly now know if you need to enable the standalone mode or not.
@@ -595,7 +595,7 @@ To conclude, in most case you won't need it but it's here if you need.
 
 ### Validation
 
-__By default__, every generated setter in the Struct classes contains a sanity check as soon the value is not typed as another generated class. This means string, bool, float and int types are always checked when you pass a value. In addition, other validations are present to ensure that you pass the correct value according to the specification of the schema. The sanity check rules are defined in the [File\Validation](/WsdlToPhp/PackageGenerator/tree/develop/src/File/Validation) namespace and force values of type:
+__By default__ (value = `true`), every generated setter in the Struct classes contains a sanity check as soon the value is not typed as another generated class. This means string, bool, float and int types are always checked when you pass a value. In addition, other validations are present to ensure that you pass the correct value according to the specification of the schema. The sanity check rules are defined in the [File\Validation](/WsdlToPhp/PackageGenerator/tree/develop/src/File/Validation) namespace and force values of type:
 - __fractionDigits__: you MUST pass exactly a certain number of digits after the decimal symbol
 - __length__: you MUST pass a string/number with the exact length
 - __maxExclusive__: you MUST pass a number which is strictly inferior to the specified value
@@ -687,7 +687,7 @@ Imagine you have these operations:
 - GetStreamingEvents
 - GetItem
 
-You'll end up with 3 classes:
+__By default__ (value = `start`), you'll end up with 3 classes:
 - __ServiceType\Add__ with these methods:
     - AddDelegate
     - AddNewImContactToGroup
@@ -706,7 +706,7 @@ It's based on the __beginning__ (value = `start` or GeneratorOptions::VALUE_STAR
 
 ### Generate tutorial
 
-__By default__, the tutorial file is auto generated and holds all the possible operations you can call and all the setSoapHeader* methods you can call contained by the Service class whether it is needed or not. You can consider the tutorial.php file as a good stater kit to your development. You can take a look into the [tutorial.php](/WsdlToPhp/PackageEws365/blob/develop/tutorial.php) file of the [PackageEws365](/WsdlToPhp/PackageEws365) package.
+__By default__ (value = `true`), the tutorial file is auto generated and holds all the possible operations you can call and all the setSoapHeader* methods you can call contained by the Service class whether it is needed or not. You can consider the tutorial.php file as a good stater kit to your development. You can take a look into the [tutorial.php](/WsdlToPhp/PackageEws365/blob/develop/tutorial.php) file of the [PackageEws365](/WsdlToPhp/PackageEws365) package.
 
 - Command line option name: `gentutorial`
 - Methods names:
