@@ -715,7 +715,7 @@ __By default__, the tutorial file is auto generated and holds all the possible o
 
 Depending on your usage, a default options file is used allowing to define your own options file in order to re-use it each time you need to generate a package with the same options.
 
-Using the command line, the option file to use determination is made checking if the file exists:
+Using the command line, the option-file-to-use determination is made checking if the file exists:
 - Does the `config` argument has been used with a valid file path? Use it if so, otherwise,
     - In the current command line directory, is there a `wsdltophp.yml` file? Use it if so, otherwise,
         - In the current command line directory, is there a [`wsdltophp.yml.dist`](https://github.com/WsdlToPhp/PackageGenerator/blob/develop/wsdltophp.yml.dist) file? Use it if so, otherwise,
