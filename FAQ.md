@@ -136,7 +136,7 @@ $options = array(
 
 #### SoapClient
 ##### Can I use my own SoapClient class when generating the package?
-No. Normally all the necessary options are provided by the generator to be able to reach the WSDL and its schemas. If not, please let us by [creating an issue](https://github.com/WsdlToPhp/PackageGenerator/issues/new?title=I want to use my own SoapClient when generating the package).
+No. Normally all the necessary options are provided by the generator to be able to reach the WSDL and its schemas. If not, please let us by [creating an issue](https://github.com/WsdlToPhp/PackageGenerator/issues/new?title=I%20want%20to%20use%20my%20own%20SoapClient%20when%20generating%20the%20package).
 
 ##### Can I use my own SoapClient class when sending requests with the generated package?
 Yes. The generated package uses the decorator pattern in order to be able to provide additional utility methods on top of the ```SoapClient``` class. To learn more about the utility methods, please read the [PackageBase README file](https://github.com/WsdlToPhp/PackageBase/blob/develop/README.md). The [PackageBase](https://github.com/WsdlToPhp/PackageBase) project contains all the base classes from which Structs (simple and array) and Operations classes inherit.
