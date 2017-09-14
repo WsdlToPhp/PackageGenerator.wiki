@@ -334,7 +334,7 @@ Just to understand when this option is useful, imagine you have a SOAP Web Servi
 This option allows you to generate the package with two different perspectives:
 
 - **standalone** (*default mode*): this means the package is generated as an independent project with its own `composer.json` file. At the end of the generation, the root directory where the package has been generated will contain the `composer.json`, the `composer.lock` file and the `vendor` directory. So you can create a php file, add `require_once __DIR__ . '/vendor/autoload.php';`, then start using the generated classes.
-- **not standalone**: this means the package is generated as part of an existing project using its own `composer.json` file. So if you specified the [namespace](#namespace) option with `Ews` for example, you need to add something like `"Ews\\": "/destination_option_value/src/",` in the `autoload` > `psr-4` section of your existing `composer.json` file.
+- **not standalone**: this means the package is generated as part of an existing project using its own `composer.json` file. So if you specified the [namespace](#namespace) option with `Ews` for example, you need to add something like `"Ews\\": "/destination_option_value/src/",` in the `autoload` > `psr-4` section of your existing `composer.json` file. In addition, the generated classes inherit (by default) from the [PackageBase](https://github.com/WsdlToPhp/PackageBase) project classes, so you have to require the `wsdltophp/packagebase` project.
 
 To conclude, knowing this you certainly now know if you need to enable the standalone mode or not.
 
