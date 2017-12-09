@@ -1,1 +1,1 @@
-&copy; WsdlToPhp 2015
+&copy; WsdlToPhp 2015-2017
