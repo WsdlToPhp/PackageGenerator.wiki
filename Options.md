@@ -42,6 +42,7 @@ $ wsdltophp --composer-name="my/sdk"
     - [Gather operations methods](#gather-operations-methods)
     - [Generate tutorial](#generate-tutorial)
     - [Generation options](#generation-options)
+    - [XSD types mapping](#xsd-types-mapping)
 
 ## Required options
 
@@ -735,6 +736,27 @@ This means you can create your proper configuration file and use it.
 ```php
 // Create an instance with your configuration file
 $options = GeneratorOptions::instance("/path/my_generator_options_for_this_package.yml");
+// Pass the instance to the generator
+$generator = new Generator($options);
+```
+### XSD types mapping
+
+Depending on your usage, a default options file is used allowing to define your own XSD types mapping file in order to re-use it each time you need to generate a package with the same mapping.
+
+**This only has an effect on properties and parameters annotations. This does not allow to type hint the methods' parameters**
+
+Using the command line, the option-file-to-use determination is made checking if the file exists:
+- Does the `xsd-types-path` argument has been used with a valid file path? Use it if so, otherwise,
+    - __By default__, the [xsd_types.yml](/WsdlToPhp/PackageGenerator/blob/develop/src/resources/config/xsd_types.yml) is used by the [XsdTypes](https://github.com/WsdlToPhp/PackageGenerator/blob/develop/src/ConfigurationReader/XsdTypes.php) class
+
+This means you can create your proper configuration file and use it.
+
+- Command line option name: `xsd-types-path`.
+- With PHP:
+```php
+// Create an instance with your configuration file
+$options = (GeneratorOptions::instance())
+    ->setXsdTypesPath('/path/to/the/xsd/types/file.yml');
 // Pass the instance to the generator
 $generator = new Generator($options);
 ```
