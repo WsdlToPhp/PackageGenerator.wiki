@@ -602,16 +602,23 @@ To conclude, in most case you won't need it but it's here if you need.
 ### Validation
 
 __By default__ (value = `true`), every generated setter in the Struct classes contains a sanity check as soon the value is not typed as another generated class. This means string, bool, float and int types are always checked when you pass a value. In addition, other validations are present to ensure that you pass the correct value according to the specification of the schema. The sanity check rules are defined in the [File\Validation](/WsdlToPhp/PackageGenerator/tree/develop/src/File/Validation) namespace and force values of type:
+- __bool/boolean__: you MUST pass a boolean value
+- __int__: you MUST pass a integer value
+- __float__: you MUST pass a float value
+- __string__: you MUST pass a string value
+- __list__: you MUST pass a certain list of values restricted by the value or the type 
+- __choice__: you MUST pass only set one property among a set of properties 
+- __union__: you MUST pass a value that matches at least one restriction among a set of restrictions
 - __fractionDigits__: you MUST pass exactly a certain number of digits after the decimal symbol
 - __length__: you MUST pass a string/number with the exact length
-- __maxExclusive__: you MUST pass a number which is strictly inferior to the specified value
-- __maxInclusive__: you MUST pass a number which is inferior or equal to the specified value
+- __maxExclusive__: you MUST pass a number or a date interval which is strictly inferior to the specified value
+- __maxInclusive__: you MUST pass a number or a date interval which is inferior or equal to the specified value
 - __maxLength__: you MUST pass a string/number which has a length strictly inferior  to the specified value
-- __minExclusive__: you MUST pass a number which is strictly superior to the specified value
-- __minInclusive__: you MUST pass a number which is superior or equal to the specified value
+- __minExclusive__: you MUST pass a number or a date interval which is strictly superior to the specified value
+- __minInclusive__: you MUST pass a number or a date interval which is superior or equal to the specified value
 - __minLength__: you MUST pass a string/number which has a length strictly superior to the specified value
 - __pattern__: you MUST pass a string which match the specified regexp pattern
-- __totalDigits__: you MUST pass a number that contains exactly the number of digits (negative, positive, decimal symbols are not taken into account) specified by the value
+- __totalDigits__: you MUST pass a number that contains at most the number of digits (negative, positive, decimal symbols are not taken into account) specified by the value
 - __enumeration value__: you MUST pass a value which is contained by a generated constants class for enumerations
 - __array of values__: you MUST pass an array containing only values of the specified value type
 
