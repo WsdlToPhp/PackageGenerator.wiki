@@ -31,6 +31,7 @@ $ wsdltophp --composer-name="my/sdk"
 - [Classes inheritance](#classes-inheritance)
     - [Struct](#struct)
     - [StructArray](#structarray)
+    - [StructEnum](#structenum)
     - [SoapClient](#soapclient)
 - Miscellaneous
     - [Standalone](#standalone)
@@ -315,7 +316,16 @@ By default, Struct array classes inherit from the [`\WsdlToPhp\PackageBase\Abstr
 - Command line option name: `structarray`
 - Methods names:
     - $options->`setStructArrayClass`(string $class)
-    - $generator->`setOptionStructArraylass`(string $class)
+    - $generator->`setOptionStructArrayClass`(string $class)
+
+### StructEnum
+
+By default, Struct enum classes inherit from the [`\WsdlToPhp\PackageBase\AbstractStructEnumBase`](/WsdlToPhp/PackageBase/blob/develop/src/AbstractStructEnumBase.php) class. If you wish to implement your own base class, please read this [section](/WsdlToPhp/PackageBase#abstractstructenumbase) first then provide the fully qualified name of your class to the option.
+
+- Command line option name: `structenum`
+- Methods names:
+    - $options->`setStructEnumClass`(string $class)
+    - $generator->`setOptionStructEnumClass`(string $class)
 
 ### SoapClient
 
