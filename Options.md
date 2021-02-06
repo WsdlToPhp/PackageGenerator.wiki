@@ -762,6 +762,8 @@ Depending on your usage, a default options file is used allowing to define your 
 
 **This only has an effect on properties and parameters annotations. This does not allow to type hint the methods' parameters**
 
+**Edit for release >= 4.0**: properties, setters and getters are now types based on the XSD types mapping.
+
 Using the command line, the option-file-to-use determination is made checking if the file exists:
 - Does the `xsd-types-path` argument has been used with a valid file path? Use it if so, otherwise,
     - __By default__, the [xsd_types.yml](/WsdlToPhp/PackageGenerator/blob/develop/src/resources/config/xsd_types.yml) is used by the [XsdTypes](https://github.com/WsdlToPhp/PackageGenerator/blob/develop/src/ConfigurationReader/XsdTypes.php) class
