@@ -28,6 +28,7 @@ $ wsdltophp --composer-name="my/sdk"
     - [Arrays folder](#arrays-folder)
     - [Enums folder](#enums-folder)
     - [Services folder](#services-folder)
+    - [Namespace directories](#namespace-directories)
 - [Classes inheritance](#classes-inheritance)
     - [Struct](#struct)
     - [StructArray](#structarray)
@@ -295,6 +296,15 @@ By default, these classes are generated under the `ServiceType` folder (which is
 - Methods names:
     - $options->`setServicesFolder`(string $folder)
     - $generator->`setOptionServicesFolder`(string $folder)
+
+### Namespace directories
+
+As of v4.*, the classes are generated under the namespace path structure (ex: My\Generated\Package will generate a directory as My/Generated/Package), if the namespace option is defined. This can be problematic if you used the v3 version. You can keep the previous behaviour using this option passing `false` as value.
+
+- Command line option name: `namespace-directories`
+- Methods names:
+    - $options->`setNamespaceDictatesDirectories`(bool $namespaceDictatesDirectories)
+    - $generator->`setOptionNamespaceDictatesDirectories`(bool $namespaceDictatesDirectories)
 
 ## Classes inheritance
 
